@@ -1,6 +1,9 @@
+"use client"
+
 import { Wallet, Building2, TrendingUp, AlertTriangle, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { DASHBOARD_METRICS } from '@/app/lib/mock-data';
+import { useToast } from '@/hooks/use-toast';
 
 const icons: Record<string, any> = {
   Wallet,
@@ -10,25 +13,39 @@ const icons: Record<string, any> = {
 };
 
 export function MetricCards() {
+  const { toast } = useToast();
+
+  const handleCardClick = (title: string) => {
+    toast({
+      title: "डेटा विवरण",
+      description: `${title} का विस्तृत विवरण लोड किया जा रहा है...`,
+    });
+  };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {DASHBOARD_METRICS.map((metric) => {
         const Icon = icons[metric.icon];
         return (
-          <Card key={metric.title} className="hover:shadow-md transition-shadow overflow-hidden border-none shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex justify-between items-start mb-4">
-                <div className="p-2 bg-primary/10 text-primary rounded-lg">
+          <Card 
+            key={metric.title} 
+            onClick={() => handleCardClick(metric.title)}
+            className="hover:shadow-primary/5 hover:bg-secondary/80 transition-all duration-500 overflow-hidden border border-white/5 shadow-2xl bg-card/40 backdrop-blur-sm group cursor-pointer rounded-3xl"
+          >
+            <CardContent className="p-7">
+              <div className="flex justify-between items-start mb-6">
+                <div className="p-3 bg-primary/10 text-primary rounded-2xl border border-primary/20 group-hover:scale-110 transition-transform duration-500">
                   <Icon className="w-6 h-6" />
                 </div>
-                <div className={`flex items-center text-xs font-medium ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                <div className={`flex items-center px-2 py-1 rounded-full text-[10px] font-black ${metric.trend === 'up' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>
                   {metric.trend === 'up' ? <ArrowUpRight className="w-3 h-3 mr-1" /> : <ArrowDownRight className="w-3 h-3 mr-1" />}
+                  {metric.trend === 'up' ? 'Positive' : 'Attention'}
                 </div>
               </div>
-              <div className="space-y-1">
-                <p className="text-sm text-muted-foreground font-medium">{metric.title}</p>
-                <h3 className="text-2xl font-bold tracking-tight">{metric.value}</h3>
-                <p className={`text-xs ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'} font-semibold`}>
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{metric.title}</p>
+                <h3 className="text-3xl font-black tracking-tighter group-hover:text-primary transition-colors">{metric.value}</h3>
+                <p className={`text-[10px] ${metric.trend === 'up' ? 'text-green-400' : 'text-red-400'} font-black bg-white/5 px-2 py-0.5 rounded w-fit`}>
                   {metric.change}
                 </p>
               </div>
