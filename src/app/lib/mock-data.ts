@@ -1,3 +1,4 @@
+
 export const DASHBOARD_METRICS = [
   {
     title: 'कुल जमा (Total Deposits)',
@@ -109,3 +110,22 @@ export const BRANCH_PERFORMANCE = {
     { name: 'UBI निकोबार', amount: '₹4 करोड़' },
   ]
 };
+
+export const DIGITAL_TRANSACTIONS = [
+  { type: 'UPI', volume: '850 Cr', value: '₹12.5L Cr' },
+  { type: 'NEFT', volume: '45 Cr', value: '₹28.2L Cr' },
+  { type: 'RTGS', volume: '2 Cr', value: '₹115.4L Cr' },
+  { type: 'IMPS', volume: '120 Cr', value: '₹5.2L Cr' },
+];
+
+export const FRAUD_ALERTS = [
+  { id: 1, bank: 'PNB', type: 'Phishing', amount: '₹12.5 Cr', status: 'Investigating' },
+  { id: 2, bank: 'SBI', type: 'Card Fraud', amount: '₹2.1 Cr', status: 'Blocked' },
+  { id: 3, bank: 'BOB', type: 'System Breach', amount: '₹45.0 Cr', status: 'Critical' },
+];
+
+export const VILLAGE_TRACKER = [
+  { district: 'सोनभद्र', state: 'UP', villages: 12, status: 'No Branch' },
+  { district: 'बस्तर', state: 'Chhattisgarh', villages: 45, status: 'Planning' },
+  { district: 'नवादा', state: 'Bihar', villages: 8, status: 'Under Construction' },
+];

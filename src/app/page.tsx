@@ -1,3 +1,4 @@
+
 "use client"
 
 import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
@@ -15,6 +16,8 @@ import { PrioritySectorTable } from '@/components/dashboard/priority-sector-tabl
 import { BankGroupTable } from '@/components/dashboard/bank-group-table';
 import { GrowthMetrics } from '@/components/dashboard/growth-metrics';
 import { DataEntryForm } from '@/components/dashboard/data-entry-form';
+import { DigitalTransactions } from '@/components/dashboard/digital-transactions';
+import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { Toaster } from '@/components/ui/toaster';
 
 export default function Home() {
@@ -49,16 +52,24 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Missing Advanced Trackers Row */}
+        <FraudVillageTracker />
+
         {/* Comparison Tables Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <PrioritySectorTable />
           <BankGroupTable />
         </div>
 
-        {/* Main Charts Row */}
+        {/* Digital & Sector Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <NPATrendChart />
+          <DigitalTransactions />
           <SectorLoanChart />
+        </div>
+
+        {/* Main Charts Row */}
+        <div className="grid grid-cols-1">
+          <NPATrendChart />
         </div>
 
         {/* Main Data Table */}
