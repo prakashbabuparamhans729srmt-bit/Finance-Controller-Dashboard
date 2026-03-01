@@ -8,24 +8,24 @@ body {
 
 @layer base {
   :root {
-    /* Base background: Deep Black (#070707) */
+    /* Deep Black (#070707) */
     --background: 0 0% 3%;
-    /* Main foreground: White (#FFFFFF) */
+    /* White (#FFFFFF) */
     --foreground: 0 0% 100%;
     
-    /* Card background: Dark Grey/Blue (#14181B) */
+    /* Dark Grey/Blue (#14181B) */
     --card: 200 16% 9%;
     --card-foreground: 0 0% 100%;
     
     --popover: 200 16% 9%;
     --popover-foreground: 0 0% 100%;
     
-    /* Primary: Neon Cyan (#07F1D6) */
+    /* Neon Cyan (#07F1D6) */
     --primary: 173 94% 48%;
     --primary-foreground: 173 94% 5%;
     
-    /* Secondary/Muted colors based on Dark Grey (#161C21) */
-    --secondary: 206 20% 15%;
+    /* Dark Grey (#161C21) */
+    --secondary: 206 20% 11%;
     --secondary-foreground: 0 0% 100%;
     
     --muted: 206 20% 15%;
@@ -52,13 +52,13 @@ body {
     --radius: 1rem;
 
     /* Sidebar specific: Dark Blue Grey (#161C21) */
-    --sidebar-background: 206 20% 11%;
+    --sidebar-background: 206 20% 9%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 173 94% 48%;
     --sidebar-primary-foreground: 173 94% 5%;
-    --sidebar-accent: 206 20% 18%;
+    --sidebar-accent: 206 20% 15%;
     --sidebar-accent-foreground: 173 94% 48%;
-    --sidebar-border: 206 20% 18%;
+    --sidebar-border: 206 20% 15%;
     --sidebar-ring: 173 94% 48%;
   }
 }
@@ -72,25 +72,24 @@ body {
   }
 }
 
-/* Custom Scrollbar for modern look */
-::-webkit-scrollbar {
-  width: 8px;
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
 }
-::-webkit-scrollbar-track {
+.custom-scrollbar::-webkit-scrollbar-track {
   @apply bg-background;
 }
-::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-accent;
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40;
 }
 
-/* Glow effects */
 .glow-primary {
-  box-shadow: 0 0 15px hsla(173, 94%, 48%, 0.2);
+  box-shadow: 0 0 20px hsla(173, 94%, 48%, 0.2);
 }
 
 .glow-text {
-  text-shadow: 0 0 8px hsla(173, 94%, 48%, 0.5);
+  text-shadow: 0 0 10px hsla(173, 94%, 48%, 0.6);
+}
+
+.glass-card {
+  @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-2xl;
 }

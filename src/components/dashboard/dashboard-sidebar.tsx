@@ -1,6 +1,6 @@
 "use client"
 
-import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut } from 'lucide-react';
+import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -25,7 +25,7 @@ export function DashboardSidebar() {
     setActiveId(id);
     toast({
       title: `${label} सक्रिय`,
-      description: `आप अब ${label} सेक्शन देख रहे हैं।`,
+      description: `आप अब ${label} अनुभाग में हैं।`,
     });
   };
 
@@ -38,52 +38,61 @@ export function DashboardSidebar() {
   };
 
   return (
-    <aside className="w-64 border-r bg-sidebar flex flex-col h-screen sticky top-0 z-20 shadow-2xl">
-      <div className="p-6">
-        <div className="flex items-center gap-3 text-primary">
-          <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/30 glow-primary">
-            <PiggyBank className="w-6 h-6" />
+    <aside className="w-64 bg-sidebar border-r border-white/5 flex flex-col h-screen sticky top-0 z-50 shadow-[20px_0_40px_rgba(0,0,0,0.5)]">
+      <div className="p-8">
+        <div className="flex items-center gap-4 text-primary group cursor-pointer" onClick={() => handleNavClick('home', 'होम')}>
+          <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/30 glow-primary group-hover:bg-primary/20 transition-all duration-500">
+            <PiggyBank className="w-7 h-7 animate-pulse" />
           </div>
-          <span className="font-headline font-bold text-xl tracking-tight glow-text">वित्त नियंत्रक</span>
+          <span className="font-headline font-black text-2xl tracking-tighter glow-text group-hover:tracking-normal transition-all duration-500">वित्त नियंत्रक</span>
         </div>
       </div>
 
-      <nav className="flex-1 px-4 space-y-1 mt-4">
+      <nav className="flex-1 px-4 space-y-2 mt-4 custom-scrollbar overflow-y-auto">
+        <div className="px-4 mb-4">
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-50">मुख्य मेनू</p>
+        </div>
         {navItems.map((item) => (
           <Button
             key={item.id}
-            variant={activeId === item.id ? 'secondary' : 'ghost'}
+            variant="ghost"
             onClick={() => handleNavClick(item.id, item.label)}
             className={cn(
-              "w-full justify-start gap-3 h-12 px-4 rounded-xl transition-all duration-300",
+              "w-full justify-between h-12 px-4 rounded-2xl transition-all duration-500 group relative overflow-hidden",
               activeId === item.id 
-                ? "bg-primary/10 text-primary font-bold border border-primary/20" 
-                : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-primary"
+                ? "bg-primary/10 text-primary font-black border border-primary/20" 
+                : "text-sidebar-foreground/60 hover:bg-white/5 hover:text-primary"
             )}
           >
-            <item.icon className={cn("w-5 h-5 transition-transform", activeId === item.id && "scale-110")} />
-            <span>{item.label}</span>
+            <div className="flex items-center gap-4">
+              <item.icon className={cn("w-5 h-5 transition-all duration-500", activeId === item.id && "scale-110 drop-shadow-[0_0_8px_rgba(7,241,214,0.6)]")} />
+              <span className="tracking-tight">{item.label}</span>
+            </div>
+            {activeId === item.id && <ChevronRight className="w-4 h-4 animate-in slide-in-from-left-2" />}
           </Button>
         ))}
       </nav>
 
-      <div className="p-4 border-t border-sidebar-border space-y-3">
-        <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-primary/5 border border-primary/10 text-primary group cursor-pointer hover:bg-primary/10 transition-colors">
-          <div className="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-            <span className="text-xs font-bold">AD</span>
+      <div className="p-6 border-t border-white/5 space-y-4">
+        <div 
+          onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स खोल रहा है..." })}
+          className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500"
+        >
+          <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
+            <span className="text-xs font-black text-primary">AD</span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold truncate">एडमिन यूजर</p>
-            <p className="text-[10px] opacity-70">मुख्य नियंत्रक</p>
+            <p className="text-sm font-black truncate group-hover:text-primary transition-colors">एडमिन यूजर</p>
+            <p className="text-[9px] font-bold opacity-50 uppercase tracking-widest">मुख्य नियंत्रक</p>
           </div>
         </div>
         <Button 
           variant="ghost" 
           onClick={handleLogout}
-          className="w-full justify-start gap-3 text-destructive hover:text-destructive hover:bg-destructive/10 rounded-xl"
+          className="w-full justify-start gap-4 text-destructive/70 hover:text-destructive hover:bg-destructive/10 rounded-2xl h-12 px-4 transition-all"
         >
           <LogOut className="w-5 h-5" />
-          <span className="font-medium">लॉगआउट</span>
+          <span className="font-black uppercase text-[10px] tracking-widest">लॉगआउट</span>
         </Button>
       </div>
     </aside>

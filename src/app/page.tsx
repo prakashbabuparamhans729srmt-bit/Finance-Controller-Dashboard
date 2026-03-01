@@ -1,4 +1,3 @@
-
 "use client"
 
 import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
@@ -25,24 +24,24 @@ export default function Home() {
     <div className="flex min-h-screen bg-background text-foreground selection:bg-primary/30">
       <DashboardSidebar />
       
-      <main className="flex-1 p-6 md:p-10 space-y-10 overflow-y-auto max-h-screen custom-scrollbar">
-        {/* Top Header & Navigation */}
+      <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar">
+        {/* 1. Top Header & Navigation Bar */}
         <TopNav />
 
-        {/* Growth Quick View */}
+        {/* 2. Growth Indicators Quick View */}
         <GrowthMetrics />
 
-        {/* Top Stats - RBI Rates */}
+        {/* 3. RBI मुख्यालय विशेष (Stats Row) */}
         <div className="animate-in fade-in slide-in-from-top-4 duration-500">
           <RBIStats />
         </div>
 
-        {/* Primary Metrics */}
+        {/* 4. Primary Metrics (Top Cards) */}
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
           <MetricCards />
         </div>
 
-        {/* Geographic & Alerts Row */}
+        {/* 5. Geographic View & Alerts Section */}
         <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
           <div className="xl:col-span-3">
             <GeographicView />
@@ -52,38 +51,38 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Missing Advanced Trackers Row */}
+        {/* 6. Fraud Alerts & Village Tracker Section */}
         <FraudVillageTracker />
 
-        {/* Comparison Tables Row */}
+        {/* 7. Comparison Tables (Priority Sector & Bank Group) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <PrioritySectorTable />
           <BankGroupTable />
         </div>
 
-        {/* Digital & Sector Charts Row */}
+        {/* 8. Digital Transactions & Sector Distribution */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <DigitalTransactions />
           <SectorLoanChart />
         </div>
 
-        {/* Main Charts Row */}
+        {/* 9. NPA Trend Line Chart */}
         <div className="grid grid-cols-1">
           <NPATrendChart />
         </div>
 
-        {/* Main Data Table */}
-        <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl">
+        {/* 10. Main Bank Performance Table */}
+        <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl glass-card">
           <BankTable />
         </div>
 
-        {/* Branch Performance Detail */}
+        {/* 11. Branch Performance (Top 5 & Bottom 5) */}
         <BranchPerformance />
 
-        {/* Data Entry Form */}
+        {/* 12. Bank Data Entry Form */}
         <DataEntryForm />
 
-        {/* Quick Actions at Bottom */}
+        {/* 13. Quick Action Buttons */}
         <QuickActions />
 
         <footer className="pt-12 pb-6 border-t border-white/5 text-center text-muted-foreground text-[10px] font-black tracking-widest uppercase opacity-50">

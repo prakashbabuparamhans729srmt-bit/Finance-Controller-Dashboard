@@ -31,30 +31,30 @@ export function TopNav() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-secondary/30 p-6 rounded-3xl border border-white/5 backdrop-blur-xl">
+      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl">
         <div className="space-y-2">
           <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2">
             💰 वित्त नियंत्रक
           </h1>
-          <div className="flex items-center gap-3 text-xs font-bold text-muted-foreground bg-black/20 px-4 py-2 rounded-full border border-white/5 w-fit">
-            <Calendar className="h-3.5 w-3.5 text-primary" />
+          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter">
+            <Calendar className="h-3 w-3 text-primary" />
             <span>15 मार्च 2026, सोमवार</span>
             <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
-            <User className="h-3.5 w-3.5 text-primary" />
+            <User className="h-3 w-3 text-primary" />
             <span>एडमिन यूजर</span>
           </div>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-2">
+        <nav className="flex flex-wrap items-center gap-1">
           {navItems.map((item) => (
             <Button
               key={item.id}
               variant={activeId === item.id ? 'default' : 'ghost'}
               onClick={() => handleNavClick(item.id, item.label)}
-              className={`rounded-xl h-10 gap-2 transition-all duration-300 font-bold ${
+              className={`rounded-xl h-10 px-4 gap-2 transition-all duration-300 font-bold ${
                 activeId === item.id 
-                ? "bg-primary text-primary-foreground shadow-[0_0_15px_rgba(7,241,214,0.3)]" 
-                : "text-white/70 hover:bg-white/5 hover:text-primary"
+                ? "bg-primary text-primary-foreground shadow-[0_0_20px_rgba(7,241,214,0.4)]" 
+                : "text-white/60 hover:bg-white/5 hover:text-primary"
               }`}
             >
               <item.icon className="h-4 w-4" />
@@ -69,11 +69,15 @@ export function TopNav() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
           <Input 
             placeholder="बैंक/शाखा/खाता संख्या खोजें..." 
-            className="pl-12 h-14 bg-secondary/50 border-white/5 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/50 transition-all text-base"
+            className="pl-12 h-14 bg-secondary/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium"
           />
         </div>
-        <Button variant="outline" className="h-14 rounded-2xl gap-3 border-white/5 bg-secondary/50 hover:bg-primary/10 hover:text-primary px-6 transition-all font-bold">
-          <Filter className="h-5 w-5" />
+        <Button 
+          variant="outline" 
+          onClick={() => toast({ title: "फ़िल्टर सक्रिय", description: "सभी बैंकों के लिए फ़िल्टर लागू कर दिया गया है।" })}
+          className="h-14 rounded-2xl gap-3 border-white/10 bg-secondary/30 hover:bg-primary/10 hover:text-primary px-6 transition-all font-bold group"
+        >
+          <Filter className="h-5 w-5 group-hover:rotate-180 transition-transform duration-500" />
           <span>फ़िल्टर: सभी बैंक</span>
         </Button>
       </div>

@@ -30,24 +30,24 @@ export function MetricCards() {
           <Card 
             key={metric.title} 
             onClick={() => handleCardClick(metric.title)}
-            className="hover:shadow-primary/5 hover:bg-secondary/80 transition-all duration-500 overflow-hidden border border-white/5 shadow-2xl bg-card/40 backdrop-blur-sm group cursor-pointer rounded-3xl"
+            className="hover:shadow-primary/10 hover:bg-secondary/20 transition-all duration-500 overflow-hidden border border-white/10 shadow-2xl bg-card/40 backdrop-blur-sm group cursor-pointer rounded-3xl"
           >
             <CardContent className="p-7">
               <div className="flex justify-between items-start mb-6">
-                <div className="p-3 bg-primary/10 text-primary rounded-2xl border border-primary/20 group-hover:scale-110 transition-transform duration-500">
-                  <Icon className="w-6 h-6" />
+                <div className="p-4 bg-primary/10 text-primary rounded-2xl border border-primary/20 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-500">
+                  <Icon className="w-7 h-7" />
                 </div>
-                <div className={`flex items-center px-2 py-1 rounded-full text-[10px] font-black ${metric.trend === 'up' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>
+                <div className={`flex items-center px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${metric.trend === 'up' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>
                   {metric.trend === 'up' ? <ArrowUpRight className="w-3 h-3 mr-1" /> : <ArrowDownRight className="w-3 h-3 mr-1" />}
                   {metric.trend === 'up' ? 'Positive' : 'Attention'}
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{metric.title}</p>
-                <h3 className="text-3xl font-black tracking-tighter group-hover:text-primary transition-colors">{metric.value}</h3>
-                <p className={`text-[10px] ${metric.trend === 'up' ? 'text-green-400' : 'text-red-400'} font-black bg-white/5 px-2 py-0.5 rounded w-fit`}>
+                <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest opacity-70">{metric.title}</p>
+                <h3 className="text-3xl font-black tracking-tighter group-hover:text-primary transition-colors duration-300">{metric.value}</h3>
+                <div className={`text-[10px] ${metric.trend === 'up' ? 'text-green-400' : 'text-red-400'} font-black bg-white/5 px-2 py-1 rounded-md w-fit border border-white/5`}>
                   {metric.change}
-                </p>
+                </div>
               </div>
             </CardContent>
           </Card>
