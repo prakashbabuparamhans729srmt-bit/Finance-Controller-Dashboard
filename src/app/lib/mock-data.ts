@@ -70,6 +70,29 @@ export const STATE_WISE_BRANCHES = [
   { state: 'पूर्वोत्तर', count: '1,234', status: 'critical' },
 ];
 
+export const PRIORITY_SECTOR_DATA = [
+  { sector: 'कृषि (Agriculture)', target: '18%', achievement: '16.5%', status: 'warning' },
+  { sector: 'लघु उद्योग (MSME)', target: '20%', achievement: '22.3%', status: 'healthy' },
+  { sector: 'शिक्षा (Education)', target: '5%', achievement: '4.2%', status: 'warning' },
+  { sector: 'आवास (Housing)', target: '10%', achievement: '11.8%', status: 'healthy' },
+  { sector: 'निर्यात ऋण (Export)', target: '12%', achievement: '10.1%', status: 'warning' },
+];
+
+export const BANK_GROUP_DATA = [
+  { group: 'सार्वजनिक क्षेत्र', npa: '9.8%', growth: '8.2%' },
+  { group: 'निजी क्षेत्र', npa: '4.5%', growth: '15.6%' },
+  { group: 'ग्रामीण बैंक', npa: '7.2%', growth: '10.3%' },
+  { group: 'सहकारी बैंक', npa: '11.5%', growth: '5.8%' },
+];
+
+export const GROWTH_INDICATORS = [
+  { label: 'जमा में वृद्धि', value: '3.2%', trend: 'up' },
+  { label: 'ऋण में वृद्धि', value: '2.8%', trend: 'up' },
+  { label: 'NPA में कमी', value: '-0.3%', trend: 'down' },
+  { label: 'नई शाखाएं', value: '+234', trend: 'up' },
+  { label: 'नए खाते', value: '+45 लाख', trend: 'up' },
+];
+
 export const BRANCH_PERFORMANCE = {
   top: [
     { name: 'SBI दिल्ली', amount: '₹12,345 करोड़' },
