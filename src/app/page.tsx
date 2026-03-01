@@ -22,10 +22,11 @@ import { Toaster } from '@/components/ui/toaster';
 export default function Home() {
   return (
     <div className="flex min-h-screen bg-background text-foreground selection:bg-primary/30">
+      {/* Sidebar - Visible on large screens */}
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar">
-        {/* 1. Top Header & Navigation Bar */}
+        {/* 1. Top Header & Navigation Bar (From Diagram) */}
         <TopNav />
 
         {/* 2. Growth Indicators Quick View */}

@@ -31,6 +31,7 @@ export function TopNav() {
 
   return (
     <div className="space-y-6">
+      {/* Horizontal Nav from Diagram */}
       <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl">
         <div className="space-y-2">
           <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2">
@@ -64,6 +65,7 @@ export function TopNav() {
         </nav>
       </header>
 
+      {/* Search & Filter Row */}
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1 group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />

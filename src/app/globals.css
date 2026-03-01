@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    /* Deep Black (#070707) */
+    /* Pure Black (#070707) */
     --background: 0 0% 3%;
     /* White (#FFFFFF) */
     --foreground: 0 0% 100%;
