@@ -29,15 +29,23 @@ export function TopNav() {
     });
   };
 
+  const handleSearch = () => {
+    toast({
+      title: "खोज शुरू",
+      description: "डेटाबेस में खोज की जा रही है...",
+    });
+  };
+
   return (
     <div className="space-y-6">
       {/* Horizontal Nav from Diagram */}
       <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl">
         <div className="space-y-2">
-          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2">
+          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer" onClick={() => handleNavClick('home', 'होम')}>
             💰 वित्त नियंत्रक
           </h1>
-          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter">
+          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter cursor-pointer hover:bg-white/5 transition-colors"
+               onClick={() => toast({ title: "प्रोफ़ाइल एवं तिथि", description: "एडमिन यूज़र लॉग इन है। आज की तारीख 15 मार्च 2026 है।" })}>
             <Calendar className="h-3 w-3 text-primary" />
             <span>15 मार्च 2026, सोमवार</span>
             <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
@@ -68,10 +76,14 @@ export function TopNav() {
       {/* Search & Filter Row */}
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1 group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+          <Search 
+            className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors cursor-pointer" 
+            onClick={handleSearch}
+          />
           <Input 
             placeholder="बैंक/शाखा/खाता संख्या खोजें..." 
             className="pl-12 h-14 bg-secondary/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium"
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
         </div>
         <Button 
