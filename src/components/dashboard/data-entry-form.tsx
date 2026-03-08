@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { FileEdit, Send, Plus, Target, ShieldAlert } from "lucide-react";
+import { FileEdit, Send, Plus, Target, ShieldAlert, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 export function DataEntryForm() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedBank, setSelectedBank] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,17 +21,32 @@ export function DataEntryForm() {
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
-        title: "डेटा जमा किया गया",
-        description: "बैंक विवरण सफलतापूर्वक अपडेट कर दिया गया है।",
+        title: "डेटा सफलतापूर्वक अपडेट",
+        description: `${selectedBank || 'बैंक'} का नया वित्तीय विवरण सिस्टम में दर्ज कर लिया गया है।`,
       });
-    }, 1000);
+    }, 1500);
+  };
+
+  const handleBenchmarkClick = () => {
+    toast({
+      title: "बेंचमार्क कॉन्फ़िगरेशन",
+      description: "नया वित्तीय बेंचमार्क सेट करने के लिए एडमिन पैनल सक्रिय किया जा रहा है...",
+    });
+  };
+
+  const handleThresholdClick = () => {
+    toast({
+      variant: "destructive",
+      title: "NPA अलर्ट सेटिंग",
+      description: "NPA थ्रेसहोल्ड को बदलने के लिए सुरक्षा अनुमति की आवश्यकता है।",
+    });
   };
 
   return (
     <Card className="bg-card/40 border-white/10 shadow-2xl rounded-3xl backdrop-blur-xl overflow-hidden">
       <CardHeader className="pb-8 bg-white/5 border-b border-white/5">
         <CardTitle className="text-2xl font-black flex items-center gap-3">
-          <FileEdit className="h-8 w-8 text-primary glow-text" />
+          <FileEdit className="h-8 w-8 text-primary glow-text animate-pulse" />
           📝 बैंक डेटा एंट्री फॉर्म (Data Entry Form)
         </CardTitle>
       </CardHeader>
@@ -37,16 +54,16 @@ export function DataEntryForm() {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">बैंक चुनें (Select Bank)</Label>
-            <Select>
-              <SelectTrigger className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all">
+            <Select onValueChange={setSelectedBank}>
+              <SelectTrigger className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all hover:bg-white/5">
                 <SelectValue placeholder="मौजूदा बैंक चुनें" />
               </SelectTrigger>
               <SelectContent className="bg-card border-white/10">
-                <SelectItem value="sbi">SBI</SelectItem>
-                <SelectItem value="pnb">PNB</SelectItem>
-                <SelectItem value="hdfc">HDFC Bank</SelectItem>
-                <SelectItem value="bob">Bank of Baroda</SelectItem>
-                <SelectItem value="new">-- नया बैंक जोड़ें (Add New Bank) --</SelectItem>
+                <SelectItem value="SBI">SBI</SelectItem>
+                <SelectItem value="PNB">PNB</SelectItem>
+                <SelectItem value="HDFC">HDFC Bank</SelectItem>
+                <SelectItem value="BOB">Bank of Baroda</SelectItem>
+                <SelectItem value="New Bank">-- नया बैंक जोड़ें (Add New) --</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -80,7 +97,7 @@ export function DataEntryForm() {
                <Button 
                 variant="outline" 
                 type="button" 
-                onClick={() => toast({ title: "बेंचमार्क सेटिंग", description: "नया वित्तीय बेंचमार्क सेट करने का विंडो खोल रहा है..." })}
+                onClick={handleBenchmarkClick}
                 className="h-12 border-white/10 rounded-xl gap-2 hover:bg-primary/10 hover:text-primary transition-all font-bold"
                >
                  <Target className="h-4 w-4" /> नया बेंचमार्क
@@ -88,18 +105,19 @@ export function DataEntryForm() {
                <Button 
                 variant="outline" 
                 type="button" 
-                onClick={() => toast({ title: "NPA थ्रेसहोल्ड", description: "NPA अलर्ट थ्रेसहोल्ड कॉन्फ़िगर करें..." })}
+                onClick={handleThresholdClick}
                 className="h-12 border-white/10 rounded-xl gap-2 hover:bg-destructive/10 hover:text-destructive hover:border-destructive/20 transition-all font-bold"
                >
                  <ShieldAlert className="h-4 w-4" /> NPA थ्रेसहोल्ड
                </Button>
             </div>
             <Button 
+              type="submit"
               disabled={isSubmitting}
               className="h-16 px-12 rounded-2xl gap-3 bg-primary text-primary-foreground font-black hover:scale-105 transition-all shadow-[0_0_30px_rgba(7,241,214,0.4)] group"
             >
-              <Send className={`h-5 w-5 ${isSubmitting ? 'animate-ping' : 'group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform'}`} />
-              {isSubmitting ? 'प्रक्रिया में...' : 'डेटा सबमिट करें (Submit)'}
+              {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
+              {isSubmitting ? 'डेटा स्टोर किया जा रहा है...' : 'डेटा सबमिट करें (Submit)'}
             </Button>
           </div>
         </form>

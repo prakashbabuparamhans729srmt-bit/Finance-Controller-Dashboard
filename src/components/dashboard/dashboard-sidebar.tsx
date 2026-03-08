@@ -1,6 +1,7 @@
+
 "use client"
 
-import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight } from 'lucide-react';
+import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -37,10 +38,18 @@ export function DashboardSidebar() {
     });
   };
 
+  const handleLogoClick = () => {
+    toast({
+      title: "वित्त नियंत्रक",
+      description: "मुख्य डैशबोर्ड रिफ्रेश किया जा रहा है...",
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <aside className="w-64 bg-sidebar border-r border-white/5 flex flex-col h-screen sticky top-0 z-50 shadow-[20px_0_40px_rgba(0,0,0,0.5)]">
       <div className="p-8">
-        <div className="flex items-center gap-4 text-primary group cursor-pointer" onClick={() => handleNavClick('home', 'होम')}>
+        <div className="flex items-center gap-4 text-primary group cursor-pointer" onClick={handleLogoClick}>
           <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/30 glow-primary group-hover:bg-primary/20 transition-all duration-500">
             <PiggyBank className="w-7 h-7 animate-pulse" />
           </div>
@@ -75,11 +84,11 @@ export function DashboardSidebar() {
 
       <div className="p-6 border-t border-white/5 space-y-4">
         <div 
-          onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स खोल रहा है..." })}
-          className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500"
+          onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स खोली जा रही हैं..." })}
+          className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500 shadow-lg"
         >
           <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
-            <span className="text-xs font-black text-primary">AD</span>
+            <User className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-black truncate group-hover:text-primary transition-colors">एडमिन यूजर</p>

@@ -1,10 +1,11 @@
+
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter } from 'lucide-react';
+import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const navItems = [
   { id: 'home', icon: Home, label: 'होम' },
@@ -20,6 +21,11 @@ const navItems = [
 export function TopNav() {
   const { toast } = useToast();
   const [activeId, setActiveId] = useState('home');
+  const [currentTime, setCurrentTime] = useState('');
+
+  useEffect(() => {
+    setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
+  }, []);
 
   const handleNavClick = (id: string, label: string) => {
     setActiveId(id);
@@ -31,49 +37,67 @@ export function TopNav() {
 
   const handleSearch = () => {
     toast({
-      title: "खोज शुरू",
-      description: "डेटाबेस में खोज की जा रही है...",
+      title: "खोज सक्रिय",
+      description: "डेटाबेस में बैंक/शाखा की खोज की जा रही है...",
+    });
+  };
+
+  const handleProfileClick = () => {
+    toast({
+      title: "एडमिन प्रोफ़ाइल",
+      description: "एडमिन यूज़र लॉग इन है। सेटिंग्स खोलने के लिए क्लिक करें।",
+    });
+  };
+
+  const handleNotificationClick = () => {
+    toast({
+      title: "सूचनाएं",
+      description: "आपके पास 4 नई वित्तीय सूचनाएं हैं।",
     });
   };
 
   return (
     <div className="space-y-6">
-      {/* Horizontal Nav from Diagram */}
-      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl">
+      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl shadow-2xl">
         <div className="space-y-2">
-          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer" onClick={() => handleNavClick('home', 'होम')}>
+          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer transition-transform hover:scale-105" onClick={() => handleNavClick('home', 'होम')}>
             💰 वित्त नियंत्रक
           </h1>
           <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter cursor-pointer hover:bg-white/5 transition-colors"
-               onClick={() => toast({ title: "प्रोफ़ाइल एवं तिथि", description: "एडमिन यूज़र लॉग इन है। आज की तारीख 15 मार्च 2026 है।" })}>
-            <Calendar className="h-3 w-3 text-primary" />
-            <span>15 मार्च 2026, सोमवार</span>
+               onClick={() => toast({ title: "प्रोफ़ाइल एवं तिथि", description: `आज की तिथि: ${currentTime}` })}>
+            <Calendar className="h-3 w-3 text-primary animate-pulse" />
+            <span>{currentTime || '15 मार्च 2026, सोमवार'}</span>
             <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
             <User className="h-3 w-3 text-primary" />
-            <span>एडमिन यूजर</span>
+            <span onClick={handleProfileClick} className="hover:text-primary transition-colors">एडमिन यूजर</span>
           </div>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-1">
-          {navItems.map((item) => (
-            <Button
-              key={item.id}
-              variant={activeId === item.id ? 'default' : 'ghost'}
-              onClick={() => handleNavClick(item.id, item.label)}
-              className={`rounded-xl h-10 px-4 gap-2 transition-all duration-300 font-bold ${
-                activeId === item.id 
-                ? "bg-primary text-primary-foreground shadow-[0_0_20px_rgba(7,241,214,0.4)]" 
-                : "text-white/60 hover:bg-white/5 hover:text-primary"
-              }`}
-            >
-              <item.icon className="h-4 w-4" />
-              <span className="hidden sm:inline">{item.label}</span>
-            </Button>
-          ))}
-        </nav>
+        <div className="flex items-center gap-2">
+           <nav className="flex flex-wrap items-center gap-1">
+            {navItems.map((item) => (
+              <Button
+                key={item.id}
+                variant={activeId === item.id ? 'default' : 'ghost'}
+                onClick={() => handleNavClick(item.id, item.label)}
+                className={`rounded-xl h-10 px-4 gap-2 transition-all duration-300 font-bold ${
+                  activeId === item.id 
+                  ? "bg-primary text-primary-foreground shadow-[0_0_20px_rgba(7,241,214,0.4)] scale-105" 
+                  : "text-white/60 hover:bg-white/5 hover:text-primary"
+                }`}
+              >
+                <item.icon className={`h-4 w-4 ${activeId === item.id ? 'animate-bounce' : ''}`} />
+                <span className="hidden sm:inline">{item.label}</span>
+              </Button>
+            ))}
+          </nav>
+          <Button variant="ghost" size="icon" onClick={handleNotificationClick} className="relative ml-2 text-white/60 hover:text-primary hover:bg-white/5 rounded-full h-10 w-10">
+            <Bell className="h-5 w-5" />
+            <span className="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full animate-ping" />
+          </Button>
+        </div>
       </header>
 
-      {/* Search & Filter Row */}
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1 group">
           <Search 
