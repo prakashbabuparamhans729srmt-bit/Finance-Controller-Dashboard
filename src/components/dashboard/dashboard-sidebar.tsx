@@ -6,21 +6,23 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
-
-const navItems = [
-  { id: 'home', icon: Home, label: 'होम' },
-  { id: 'banks', icon: Landmark, label: 'बैंक' },
-  { id: 'rbi', icon: RbiIcon, label: 'RBI' },
-  { id: 'loans', icon: CreditCard, label: 'ऋण' },
-  { id: 'deposits', icon: PiggyBank, label: 'जमा' },
-  { id: 'npa', icon: BarChart3, label: 'NPA' },
-  { id: 'reports', icon: FileText, label: 'रिपोर्ट' },
-  { id: 'settings', icon: Settings, label: 'सेटिंग' },
-];
+import { useTranslation } from '@/hooks/use-translation';
 
 export function DashboardSidebar() {
   const { toast } = useToast();
   const [activeId, setActiveId] = useState('home');
+  const { t } = useTranslation();
+
+  const navItems = [
+    { id: 'home', icon: Home, label: t('home') },
+    { id: 'banks', icon: Landmark, label: t('banks') },
+    { id: 'rbi', icon: RbiIcon, label: t('rbi') },
+    { id: 'loans', icon: CreditCard, label: t('loans') },
+    { id: 'deposits', icon: PiggyBank, label: t('deposits') },
+    { id: 'npa', icon: BarChart3, label: t('npa') },
+    { id: 'reports', icon: FileText, label: t('reports') },
+    { id: 'settings', icon: Settings, label: t('settings') },
+  ];
 
   const handleNavClick = (id: string, label: string) => {
     setActiveId(id);
@@ -40,7 +42,7 @@ export function DashboardSidebar() {
 
   const handleLogoClick = () => {
     toast({
-      title: "वित्त नियंत्रक",
+      title: t('appTitle'),
       description: "मुख्य डैशबोर्ड रिफ्रेश किया जा रहा है...",
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -53,7 +55,7 @@ export function DashboardSidebar() {
           <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/30 glow-primary group-hover:bg-primary/20 transition-all duration-500">
             <PiggyBank className="w-7 h-7 animate-pulse" />
           </div>
-          <span className="font-headline font-black text-2xl tracking-tighter glow-text group-hover:tracking-normal transition-all duration-500">वित्त नियंत्रक</span>
+          <span className="font-headline font-black text-2xl tracking-tighter glow-text group-hover:tracking-normal transition-all duration-500">{t('appTitle')}</span>
         </div>
       </div>
 
@@ -91,7 +93,7 @@ export function DashboardSidebar() {
             <User className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-black truncate group-hover:text-primary transition-colors">एडमिन यूजर</p>
+            <p className="text-sm font-black truncate group-hover:text-primary transition-colors">{t('admin')} यूजर</p>
             <p className="text-[9px] font-bold opacity-50 uppercase tracking-widest">मुख्य नियंत्रक</p>
           </div>
         </div>

@@ -1,9 +1,11 @@
+
 "use client"
 
 import { Wallet, Building2, TrendingUp, AlertTriangle, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { DASHBOARD_METRICS } from '@/app/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 
 const icons: Record<string, any> = {
   Wallet,
@@ -14,6 +16,7 @@ const icons: Record<string, any> = {
 
 export function MetricCards() {
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleCardClick = (title: string) => {
     toast({
@@ -22,14 +25,24 @@ export function MetricCards() {
     });
   };
 
+  const getTranslatedTitle = (title: string) => {
+    if (title.includes('Total Deposits')) return t('totalDeposits');
+    if (title.includes('Total Branches')) return t('totalBranches');
+    if (title.includes('NPA Rate')) return t('npaRate');
+    if (title.includes('Quarterly Loss')) return t('quarterlyLoss');
+    return title;
+  };
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {DASHBOARD_METRICS.map((metric) => {
         const Icon = icons[metric.icon];
+        const translatedTitle = getTranslatedTitle(metric.title);
+        
         return (
           <Card 
             key={metric.title} 
-            onClick={() => handleCardClick(metric.title)}
+            onClick={() => handleCardClick(translatedTitle)}
             className="hover:shadow-primary/10 hover:bg-secondary/20 transition-all duration-500 overflow-hidden border border-white/10 shadow-2xl bg-card/40 backdrop-blur-sm group cursor-pointer rounded-3xl"
           >
             <CardContent className="p-7">
@@ -43,7 +56,7 @@ export function MetricCards() {
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest opacity-70">{metric.title}</p>
+                <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest opacity-70">{translatedTitle}</p>
                 <h3 className="text-3xl font-black tracking-tighter group-hover:text-primary transition-colors duration-300">{metric.value}</h3>
                 <div className={`text-[10px] ${metric.trend === 'up' ? 'text-green-400' : 'text-red-400'} font-black bg-white/5 px-2 py-1 rounded-md w-fit border border-white/5`}>
                   {metric.change}

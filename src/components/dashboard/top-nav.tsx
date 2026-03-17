@@ -1,27 +1,60 @@
 
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell } from 'lucide-react';
+import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useState, useEffect } from 'react';
+import { useLanguage, LanguageCode } from '@/context/language-context';
+import { useTranslation } from '@/hooks/use-translation';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
-const navItems = [
-  { id: 'home', icon: Home, label: 'होम' },
-  { id: 'banks', icon: Landmark, label: 'बैंक' },
-  { id: 'rbi', icon: Landmark, label: 'RBI' },
-  { id: 'loans', icon: CreditCard, label: 'ऋण' },
-  { id: 'deposits', icon: PiggyBank, label: 'जमा' },
-  { id: 'npa', icon: BarChart3, label: 'NPA' },
-  { id: 'reports', icon: FileText, label: 'रिपोर्ट' },
-  { id: 'settings', icon: Settings, label: 'सेटिंग' },
+const languagesList: { code: LanguageCode; label: string }[] = [
+  { code: 'hi', label: 'हिन्दी (Hindi)' },
+  { code: 'bn', label: 'বাংলা (Bengali)' },
+  { code: 'mr', label: 'मराठी (Marathi)' },
+  { code: 'ta', label: 'தமிழ் (Tamil)' },
+  { code: 'te', label: 'తెలుగు (Telugu)' },
+  { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
+  { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' },
+  { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'ml', label: 'മലയാളം (Malayalam)' },
+  { code: 'as', label: 'অসমীয়া (Assamese)' },
+  { code: 'or', label: 'ଓଡ଼ିଆ (Odia)' },
+  { code: 'ne', label: 'नेपाली (Nepali)' },
+  { code: 'ko', label: 'कोंकणी (Konkani)' },
+  { code: 'mn', label: 'মৈতৈলোন্ (Manipuri)' },
+  { code: 'br', label: 'बड़ो (Bodo)' },
+  { code: 'do', label: 'डोगरी (Dogri)' },
+  { code: 'sd', label: 'सिन्धी (Sindhi)' },
+  { code: 'sat', label: 'संताली (Santhali)' },
+  { code: 'mai', label: 'मैथिली (Maithili)' },
+  { code: 'sa', label: 'संस्कृतम् (Sanskrit)' },
 ];
 
 export function TopNav() {
   const { toast } = useToast();
   const [activeId, setActiveId] = useState('home');
   const [currentTime, setCurrentTime] = useState('');
+  const { setLanguage } = useLanguage();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { id: 'home', icon: Home, label: t('home') },
+    { id: 'banks', icon: Landmark, label: t('banks') },
+    { id: 'rbi', icon: Landmark, label: t('rbi') },
+    { id: 'loans', icon: CreditCard, label: t('loans') },
+    { id: 'deposits', icon: PiggyBank, label: t('deposits') },
+    { id: 'npa', icon: BarChart3, label: t('npa') },
+    { id: 'reports', icon: FileText, label: t('reports') },
+    { id: 'settings', icon: Settings, label: t('settings') },
+  ];
 
   useEffect(() => {
     setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
@@ -56,12 +89,20 @@ export function TopNav() {
     });
   };
 
+  const handleLanguageChange = (code: LanguageCode, label: string) => {
+    setLanguage(code);
+    toast({
+      title: "भाषा बदली गई",
+      description: `अब ऐप ${label} में प्रदर्शित हो रहा है।`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-secondary/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl shadow-2xl">
         <div className="space-y-2">
-          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer transition-transform hover:scale-105" onClick={() => handleNavClick('home', 'होम')}>
-            💰 वित्त नियंत्रक
+          <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer transition-transform hover:scale-105" onClick={() => handleNavClick('home', t('home'))}>
+            💰 {t('appTitle')}
           </h1>
           <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter cursor-pointer hover:bg-white/5 transition-colors"
                onClick={() => toast({ title: "प्रोफ़ाइल एवं तिथि", description: `आज की तिथि: ${currentTime}` })}>
@@ -69,12 +110,32 @@ export function TopNav() {
             <span>{currentTime || '15 मार्च 2026, सोमवार'}</span>
             <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
             <User className="h-3 w-3 text-primary" />
-            <span onClick={handleProfileClick} className="hover:text-primary transition-colors">एडमिन यूजर</span>
+            <span onClick={handleProfileClick} className="hover:text-primary transition-colors">{t('admin')} यूजर</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-           <nav className="flex flex-wrap items-center gap-1">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="rounded-xl h-10 gap-2 border-white/10 bg-black/20 hover:bg-primary/10 hover:text-primary transition-all">
+                <Languages className="h-4 w-4" />
+                <span className="hidden lg:inline">{t('language')}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-card border-white/10 max-h-[300px] overflow-y-auto custom-scrollbar w-56">
+              {languagesList.map((lang) => (
+                <DropdownMenuItem 
+                  key={lang.code} 
+                  onClick={() => handleLanguageChange(lang.code, lang.label)}
+                  className="hover:bg-primary/20 cursor-pointer"
+                >
+                  {lang.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <nav className="flex flex-wrap items-center gap-1">
             {navItems.map((item) => (
               <Button
                 key={item.id}
@@ -105,7 +166,7 @@ export function TopNav() {
             onClick={handleSearch}
           />
           <Input 
-            placeholder="बैंक/शाखा/खाता संख्या खोजें..." 
+            placeholder={t('searchPlaceholder')} 
             className="pl-12 h-14 bg-secondary/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium"
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
@@ -116,7 +177,7 @@ export function TopNav() {
           className="h-14 rounded-2xl gap-3 border-white/10 bg-secondary/30 hover:bg-primary/10 hover:text-primary px-6 transition-all font-bold group"
         >
           <Filter className="h-5 w-5 group-hover:rotate-180 transition-transform duration-500" />
-          <span>फ़िल्टर: सभी बैंक</span>
+          <span>{t('filterLabel')}</span>
         </Button>
       </div>
     </div>
