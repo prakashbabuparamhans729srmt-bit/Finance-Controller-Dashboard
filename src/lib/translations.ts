@@ -180,7 +180,7 @@ export const translations: Record<string, Record<string, string>> = {
     deposits: "জমা",
     npa: "এনপিএ",
     reports: "প্ৰতিবেদন",
-    settings: "ছেটিং",
+    settings: "छेটিং",
     admin: "এডমিন",
     totalDeposits: "মুঠ জমা",
     totalBranches: "মুঠ শাখা",
