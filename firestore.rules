@@ -1,0 +1,211 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY:
+     * This ruleset implements an "Admin-Only" security model designed for the "A to Z Esh" 
+     * financial monitoring dashboard. 
+     *
+     * DATA STRUCTURE:
+     * Data is organized into top-level entities (Banks, BankGroups, States, etc.) with 
+     * specific relational nesting (e.g., Branches under Banks). 
+     *
+     * KEY SECURITY DECISIONS:
+     * 1. Authorization Independence: The source of truth for authorization is the 
+     *    '/roles_admin' collection. Any user with a document in this collection 
+     *    is granted full CRUD access to the entire database.
+     * 2. Denormalization for Integrity: While in prototyping mode (flexible schema), 
+     *    we strictly enforce relational links (like 'bankId') to ensure data consistency 
+     *    between path parameters and document content.
+     * 3. Robust State Checks: All update and delete operations require the document 
+     *    to exist (resource != null) and the requester to be an authorized administrator.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the user is authenticated. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID exists in the admin roles collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** @description Combines admin check with existence check for updates and deletes. */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    /** @description Validates that a relational ID matches the path or remains immutable. */
+    function matchesPathId(fieldValue, pathId) {
+      return fieldValue == pathId;
+    }
+
+    /** @description Ensures a critical field does not change during an update. */
+    function isImmutable(fieldName) {
+      return request.resource.data[fieldName] == resource.data[fieldName];
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Authorization source. Existence of a UID here grants admin privileges.
+     * @path /roles_admin/{adminUid}
+     * @allow (get) Any signed-in user checking their own role status.
+     * @deny (write) Any user who is not already an administrator.
+     * @principle Role-Based Access Control (RBAC) via dedicated metadata collection.
+     */
+    match /roles_admin/{adminUid} {
+      allow get: if isSignedIn() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Manages bank group classifications (e.g., Public vs Private Sector).
+     * @path /bank_groups/{bankGroupId}
+     * @allow (list) Authenticated administrators.
+     * @deny (create) Anonymous users or non-admins.
+     * @principle Admin-restricted access for system-wide configuration data.
+     */
+    match /bank_groups/{bankGroupId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Core repository for bank financial and operational data.
+     * @path /banks/{bankId}
+     * @allow (update) Administrators modifying existing bank records.
+     * @deny (delete) Users without admin documents in /roles_admin.
+     * @principle Centralized entity management for financial institutions.
+     */
+    match /banks/{bankId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+
+      /**
+       * @description Individual branch data nested under parent banks.
+       * @path /banks/{bankId}/branches/{branchId}
+       * @allow (create) Admin setting the internal 'bankId' to match the parent path ID.
+       * @deny (update) Attempting to move a branch to a different bank (bankId change).
+       * @principle Path-to-data consistency and relational integrity.
+       */
+      match /branches/{branchId} {
+        allow get, list: if isAdmin();
+        allow create: if isAdmin() && matchesPathId(request.resource.data.bankId, bankId);
+        allow update: if isExistingAdmin() && isImmutable('bankId');
+        allow delete: if isExistingAdmin();
+      }
+
+      /**
+       * @description Sector-specific loan amounts for a specific bank.
+       * @path /banks/{bankId}/loan_distributions/{distributionId}
+       * @allow (create) Admin defining sector amounts for the specific bank ID.
+       * @principle Nested subcollection security for relationship enforcement.
+       */
+      match /loan_distributions/{distributionId} {
+        allow get, list: if isAdmin();
+        allow create: if isAdmin() && matchesPathId(request.resource.data.bankId, bankId);
+        allow update: if isExistingAdmin() && isImmutable('bankId');
+        allow delete: if isExistingAdmin();
+      }
+    }
+
+    /**
+     * @description Regional/Geographical state definitions.
+     * @path /states/{stateId}
+     */
+    match /states/{stateId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description RBI Policy rates (Repo, CRR, etc.) for systemic analysis.
+     * @path /rbi_policy_rates/{policyRateId}
+     */
+    match /rbi_policy_rates/{policyRateId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Official notifications and documents issued by the RBI.
+     * @path /rbi_circulars/{circularId}
+     */
+    match /rbi_circulars/{circularId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Classification categories for loans (MSME, Agriculture, etc.).
+     * @path /loan_sectors/{loanSectorId}
+     */
+    match /loan_sectors/{loanSectorId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Historical values for banking metrics used in trend analysis.
+     * @path /financial_metric_history/{metricId}
+     */
+    match /financial_metric_history/{metricId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description System-generated critical or warning notifications.
+     * @path /alerts/{alertId}
+     */
+    match /alerts/{alertId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Configurable thresholds for NPA alert triggers.
+     * @path /npa_threshold_settings/{settingId}
+     */
+    match /npa_threshold_settings/{settingId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Tracking targets vs actuals for priority sector lending.
+     * @path /priority_sector_lending_achievements/{achievementId}
+     */
+    match /priority_sector_lending_achievements/{achievementId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description High-level summaries of financial growth and branch expansion.
+     * @path /quarterly_financial_summaries/{summaryId}
+     */
+    match /quarterly_financial_summaries/{summaryId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+  }
+}

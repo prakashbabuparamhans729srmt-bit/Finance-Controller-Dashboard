@@ -1,0 +1,768 @@
+{
+  "entities": {
+    "Bank": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Bank",
+      "type": "object",
+      "description": "Represents a financial institution being monitored, containing its core financial and operational data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Bank entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the bank."
+        },
+        "headquarters": {
+          "type": "string",
+          "description": "The city where the bank's main office is located."
+        },
+        "bankGroupId": {
+          "type": "string",
+          "description": "Reference to BankGroup. (Relationship: BankGroup 1:N Bank)"
+        },
+        "totalDepositsAmount": {
+          "type": "number",
+          "description": "The total amount of deposits held by the bank, in crores."
+        },
+        "totalLoansAmount": {
+          "type": "number",
+          "description": "The total amount of loans disbursed by the bank, in crores."
+        },
+        "npaAmount": {
+          "type": "number",
+          "description": "The total amount of Non-Performing Assets (NPA) for the bank, in crores."
+        },
+        "numberOfBranches": {
+          "type": "number",
+          "description": "The total number of operational branches the bank has."
+        },
+        "lastUpdatedDate": {
+          "type": "string",
+          "description": "The timestamp when the bank's data was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "headquarters",
+        "bankGroupId",
+        "totalDepositsAmount",
+        "totalLoansAmount",
+        "npaAmount",
+        "numberOfBranches",
+        "lastUpdatedDate"
+      ]
+    },
+    "BankGroup": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BankGroup",
+      "type": "object",
+      "description": "Categorizes banks into groups like 'Public Sector', 'Private Sector', 'Rural Bank', or 'Cooperative Bank' for aggregated reporting.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BankGroup entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the bank group (e.g., 'Public Sector')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the bank group."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "BankBranch": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BankBranch",
+      "type": "object",
+      "description": "Represents an individual branch of a bank, storing its specific location and performance data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BankBranch entity."
+        },
+        "bankId": {
+          "type": "string",
+          "description": "Reference to Bank. (Relationship: Bank 1:N BankBranch)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the bank branch (e.g., 'SBI Delhi')."
+        },
+        "address": {
+          "type": "string",
+          "description": "The physical address of the branch."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the branch is located."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to State. (Relationship: State 1:N BankBranch)"
+        },
+        "totalDepositsAmount": {
+          "type": "number",
+          "description": "The total amount of deposits held at this specific branch, in crores."
+        },
+        "totalLoansAmount": {
+          "type": "number",
+          "description": "The total amount of loans disbursed by this specific branch, in crores."
+        },
+        "status": {
+          "type": "string",
+          "description": "The operational status or performance indicator of the branch (e.g., 'good', 'average', 'poor')."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "The date when the bank branch was established.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bankId",
+        "name",
+        "address",
+        "city",
+        "stateId",
+        "totalDepositsAmount",
+        "totalLoansAmount",
+        "status",
+        "creationDate"
+      ]
+    },
+    "State": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "State",
+      "type": "object",
+      "description": "Represents a geographical state within the country, used for regional banking analysis.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the State entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the state (e.g., 'Uttar Pradesh')."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "RBIPolicyRate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RBIPolicyRate",
+      "type": "object",
+      "description": "Stores the current and historical policy rates set by the Reserve Bank of India (RBI).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RBIPolicyRate entity."
+        },
+        "effectiveDate": {
+          "type": "string",
+          "description": "The date from which these policy rates are effective.",
+          "format": "date-time"
+        },
+        "repoRate": {
+          "type": "number",
+          "description": "The current Repo Rate set by RBI."
+        },
+        "reverseRepoRate": {
+          "type": "number",
+          "description": "The current Reverse Repo Rate set by RBI."
+        },
+        "crr": {
+          "type": "number",
+          "description": "The current Cash Reserve Ratio (CRR) set by RBI."
+        },
+        "slr": {
+          "type": "number",
+          "description": "The current Statutory Liquidity Ratio (SLR) set by RBI."
+        },
+        "bankRate": {
+          "type": "number",
+          "description": "The current Bank Rate set by RBI."
+        }
+      },
+      "required": [
+        "id",
+        "effectiveDate",
+        "repoRate",
+        "reverseRepoRate",
+        "crr",
+        "slr",
+        "bankRate"
+      ]
+    },
+    "RBICircular": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RBICircular",
+      "type": "object",
+      "description": "Contains information about official circulars and notifications issued by the Reserve Bank of India (RBI).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RBICircular entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title or subject of the RBI circular."
+        },
+        "circularDate": {
+          "type": "string",
+          "description": "The date when the circular was issued.",
+          "format": "date"
+        },
+        "documentUrl": {
+          "type": "string",
+          "description": "A URL pointing to the full document of the RBI circular.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary or description of the circular's content."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "circularDate",
+        "documentUrl",
+        "description"
+      ]
+    },
+    "LoanSector": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LoanSector",
+      "type": "object",
+      "description": "Defines different categories of loans, such as 'Agriculture', 'Home', 'Education', 'MSME', used for classification and reporting.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LoanSector entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the loan sector (e.g., 'Agriculture', 'Home Loan')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the loan sector."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "BankSectorLoanDistribution": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BankSectorLoanDistribution",
+      "type": "object",
+      "description": "Records the total amount of loans distributed by a specific bank within a particular loan sector on a given reporting date.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BankSectorLoanDistribution entity."
+        },
+        "bankId": {
+          "type": "string",
+          "description": "Reference to Bank. (Relationship: Bank 1:N BankSectorLoanDistribution)"
+        },
+        "loanSectorId": {
+          "type": "string",
+          "description": "Reference to LoanSector. (Relationship: LoanSector 1:N BankSectorLoanDistribution)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The total amount of loans disbursed in this sector by the bank, in crores."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The date to which this loan distribution data pertains.",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "bankId",
+        "loanSectorId",
+        "amount",
+        "reportingDate"
+      ]
+    },
+    "FinancialMetricHistory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FinancialMetricHistory",
+      "type": "object",
+      "description": "Stores historical values for various financial metrics, enabling trend analysis for banks or overall system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FinancialMetricHistory entity."
+        },
+        "bankId": {
+          "type": "string",
+          "description": "Optional reference to Bank, if the metric is specific to a bank. (Relationship: Bank 1:N FinancialMetricHistory)"
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Optional reference to State, if the metric is specific to a state. (Relationship: State 1:N FinancialMetricHistory)"
+        },
+        "metricType": {
+          "type": "string",
+          "description": "The type of financial metric being recorded (e.g., 'NPA_RATE', 'TOTAL_DEPOSITS', 'BRANCH_COUNT')."
+        },
+        "value": {
+          "type": "number",
+          "description": "The numerical value of the metric at the record date."
+        },
+        "recordDate": {
+          "type": "string",
+          "description": "The date when this metric value was recorded.",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "metricType",
+        "value",
+        "recordDate"
+      ]
+    },
+    "Alert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alert",
+      "type": "object",
+      "description": "Captures critical and warning notifications generated by the system based on predefined thresholds or events.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Alert entity."
+        },
+        "type": {
+          "type": "string",
+          "description": "The severity or category of the alert (e.g., 'CRITICAL', 'WARNING', 'INFO', 'UPDATE')."
+        },
+        "message": {
+          "type": "string",
+          "description": "The detailed message of the alert."
+        },
+        "triggerDate": {
+          "type": "string",
+          "description": "The date and time when the alert was triggered.",
+          "format": "date-time"
+        },
+        "bankId": {
+          "type": "string",
+          "description": "Optional reference to Bank, if the alert is specific to a particular bank. (Relationship: Bank 1:N Alert)"
+        },
+        "isResolved": {
+          "type": "boolean",
+          "description": "Indicates whether the alert has been acknowledged or resolved."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "message",
+        "triggerDate",
+        "isResolved"
+      ]
+    },
+    "NPAThresholdSetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NPAThresholdSetting",
+      "type": "object",
+      "description": "Defines configurable thresholds for Non-Performing Asset (NPA) rates, used to trigger alerts and status indicators.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the NPAThresholdSetting entity."
+        },
+        "level": {
+          "type": "string",
+          "description": "The severity level associated with the threshold (e.g., 'CRITICAL', 'WARNING')."
+        },
+        "thresholdPercentage": {
+          "type": "number",
+          "description": "The NPA percentage value that defines this threshold."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description explaining the meaning of this threshold setting."
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "thresholdPercentage",
+        "description"
+      ]
+    },
+    "PrioritySectorLendingAchievement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PrioritySectorLendingAchievement",
+      "type": "object",
+      "description": "Records the target and achieved percentages for priority sector lending categories, for a specific period and optionally per bank.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PrioritySectorLendingAchievement entity."
+        },
+        "loanSectorId": {
+          "type": "string",
+          "description": "Reference to LoanSector, indicating the priority sector. (Relationship: LoanSector 1:N PrioritySectorLendingAchievement)"
+        },
+        "bankId": {
+          "type": "string",
+          "description": "Optional reference to Bank, if the achievement is tracked for an individual bank. (Relationship: Bank 1:N PrioritySectorLendingAchievement)"
+        },
+        "targetPercentage": {
+          "type": "number",
+          "description": "The target percentage set for lending in this priority sector."
+        },
+        "achievedPercentage": {
+          "type": "number",
+          "description": "The actual percentage achieved for lending in this priority sector."
+        },
+        "reportingPeriodIdentifier": {
+          "type": "string",
+          "description": "A unique identifier for the reporting period (e.g., 'FY2026', 'Q1 2026')."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The end date of the reporting period.",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "loanSectorId",
+        "targetPercentage",
+        "achievedPercentage",
+        "reportingPeriodIdentifier",
+        "reportingDate"
+      ]
+    },
+    "QuarterlyFinancialSummary": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QuarterlyFinancialSummary",
+      "type": "object",
+      "description": "Provides a high-level summary of financial growth and performance indicators for a specific quarter, optionally for a bank group.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the QuarterlyFinancialSummary entity."
+        },
+        "quarterIdentifier": {
+          "type": "string",
+          "description": "A unique identifier for the quarter (e.g., 'Q1 2026')."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the summarized quarter.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the summarized quarter.",
+          "format": "date"
+        },
+        "bankGroupId": {
+          "type": "string",
+          "description": "Optional reference to BankGroup, if the summary is specific to a bank group. (Relationship: BankGroup 1:N QuarterlyFinancialSummary)"
+        },
+        "totalDepositsGrowthPercentage": {
+          "type": "number",
+          "description": "The percentage growth in total deposits during the quarter."
+        },
+        "totalLoansGrowthPercentage": {
+          "type": "number",
+          "description": "The percentage growth in total loans during the quarter."
+        },
+        "npaReductionPercentage": {
+          "type": "number",
+          "description": "The percentage reduction in Non-Performing Assets (NPA) during the quarter."
+        },
+        "newBranchesCount": {
+          "type": "number",
+          "description": "The total number of new branches opened during the quarter."
+        },
+        "newAccountsCount": {
+          "type": "number",
+          "description": "The total number of new accounts opened during the quarter."
+        }
+      },
+      "required": [
+        "id",
+        "quarterIdentifier",
+        "startDate",
+        "endDate",
+        "totalDepositsGrowthPercentage",
+        "totalLoansGrowthPercentage",
+        "npaReductionPercentage",
+        "newBranchesCount",
+        "newAccountsCount"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/roles_admin/{adminUid}",
+        "definition": {
+          "entityName": "roles_admin",
+          "schema": {
+            "$ref": "#/backend/entities/UserRole"
+          },
+          "description": "Collection to store administrator roles. The document ID is the user's UID. The existence of a document signifies admin access. This is crucial for Authorization Independence (DBAC).",
+          "params": [
+            {
+              "name": "adminUid",
+              "description": "The unique identifier of the administrator user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bank_groups/{bankGroupId}",
+        "definition": {
+          "entityName": "BankGroup",
+          "schema": {
+            "$ref": "#/backend/entities/BankGroup"
+          },
+          "description": "Top-level collection for categorizing banks into groups. Accessible by administrators.",
+          "params": [
+            {
+              "name": "bankGroupId",
+              "description": "The unique identifier for the bank group."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/banks/{bankId}",
+        "definition": {
+          "entityName": "Bank",
+          "schema": {
+            "$ref": "#/backend/entities/Bank"
+          },
+          "description": "Top-level collection for individual financial institutions. All financial and operational data related to a bank is stored here. Accessible by administrators.",
+          "params": [
+            {
+              "name": "bankId",
+              "description": "The unique identifier for the bank."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/banks/{bankId}/branches/{branchId}",
+        "definition": {
+          "entityName": "BankBranch",
+          "schema": {
+            "$ref": "#/backend/entities/BankBranch"
+          },
+          "description": "Subcollection for individual bank branches, nested under their respective bank. Includes denormalized 'bankId' for direct reference and structural clarity. Accessible by administrators.",
+          "params": [
+            {
+              "name": "bankId",
+              "description": "The unique identifier of the parent bank."
+            },
+            {
+              "name": "branchId",
+              "description": "The unique identifier for the bank branch."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/states/{stateId}",
+        "definition": {
+          "entityName": "State",
+          "schema": {
+            "$ref": "#/backend/entities/State"
+          },
+          "description": "Top-level collection for geographical states, used for regional analysis. Accessible by administrators.",
+          "params": [
+            {
+              "name": "stateId",
+              "description": "The unique identifier for the state."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/rbi_policy_rates/{policyRateId}",
+        "definition": {
+          "entityName": "RBIPolicyRate",
+          "schema": {
+            "$ref": "#/backend/entities/RBIPolicyRate"
+          },
+          "description": "Top-level collection for historical and current RBI policy rates. Accessible by administrators.",
+          "params": [
+            {
+              "name": "policyRateId",
+              "description": "The unique identifier for the RBI policy rate record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/rbi_circulars/{circularId}",
+        "definition": {
+          "entityName": "RBICircular",
+          "schema": {
+            "$ref": "#/backend/entities/RBICircular"
+          },
+          "description": "Top-level collection for official RBI circulars and notifications. Accessible by administrators.",
+          "params": [
+            {
+              "name": "circularId",
+              "description": "The unique identifier for the RBI circular."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/loan_sectors/{loanSectorId}",
+        "definition": {
+          "entityName": "LoanSector",
+          "schema": {
+            "$ref": "#/backend/entities/LoanSector"
+          },
+          "description": "Top-level collection for defining different categories of loans. Accessible by administrators.",
+          "params": [
+            {
+              "name": "loanSectorId",
+              "description": "The unique identifier for the loan sector."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/banks/{bankId}/loan_distributions/{distributionId}",
+        "definition": {
+          "entityName": "BankSectorLoanDistribution",
+          "schema": {
+            "$ref": "#/backend/entities/BankSectorLoanDistribution"
+          },
+          "description": "Subcollection storing loan distribution amounts per sector for a specific bank. Includes denormalized 'bankId' and 'loanSectorId' for direct reference. Accessible by administrators.",
+          "params": [
+            {
+              "name": "bankId",
+              "description": "The unique identifier of the parent bank."
+            },
+            {
+              "name": "distributionId",
+              "description": "The unique identifier for the loan distribution record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/financial_metric_history/{metricId}",
+        "definition": {
+          "entityName": "FinancialMetricHistory",
+          "schema": {
+            "$ref": "#/backend/entities/FinancialMetricHistory"
+          },
+          "description": "Top-level collection for historical financial metrics. Documents can optionally include 'bankId' or 'stateId' to indicate specific scope, or be global if both are absent. Accessible by administrators.",
+          "params": [
+            {
+              "name": "metricId",
+              "description": "The unique identifier for the financial metric history record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alerts/{alertId}",
+        "definition": {
+          "entityName": "Alert",
+          "schema": {
+            "$ref": "#/backend/entities/Alert"
+          },
+          "description": "Top-level collection for system-generated alerts. Documents can optionally include 'bankId' if specific to a bank, or be general. Accessible by administrators.",
+          "params": [
+            {
+              "name": "alertId",
+              "description": "The unique identifier for the alert."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/npa_threshold_settings/{settingId}",
+        "definition": {
+          "entityName": "NPAThresholdSetting",
+          "schema": {
+            "$ref": "#/backend/entities/NPAThresholdSetting"
+          },
+          "description": "Top-level collection for configurable NPA threshold settings. Accessible by administrators.",
+          "params": [
+            {
+              "name": "settingId",
+              "description": "The unique identifier for the NPA threshold setting."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/priority_sector_lending_achievements/{achievementId}",
+        "definition": {
+          "entityName": "PrioritySectorLendingAchievement",
+          "schema": {
+            "$ref": "#/backend/entities/PrioritySectorLendingAchievement"
+          },
+          "description": "Top-level collection for priority sector lending targets and achievements. Documents can optionally include 'bankId' if specific to a bank. Accessible by administrators.",
+          "params": [
+            {
+              "name": "achievementId",
+              "description": "The unique identifier for the priority sector lending achievement record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/quarterly_financial_summaries/{summaryId}",
+        "definition": {
+          "entityName": "QuarterlyFinancialSummary",
+          "schema": {
+            "$ref": "#/backend/entities/QuarterlyFinancialSummary"
+          },
+          "description": "Top-level collection for high-level quarterly financial summaries. Documents can optionally include 'bankGroupId' if specific to a group. Accessible by administrators.",
+          "params": [
+            {
+              "name": "summaryId",
+              "description": "The unique identifier for the quarterly financial summary."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed for an 'Admin Dashboard' application, prioritizing strong authorization independence, structural segregation, and debuggability. All data within this application is intended for administrators, simplifying the overall security model. \n\n1.  **Authorization Independence (CRITICAL):** A dedicated top-level collection, `/roles_admin/{uid}`, will store documents where the ID (`{uid}`) directly corresponds to an administrator's Firebase Authentication UID. The existence of a document in this collection (`get(/databases/$(database)/documents/roles_admin/$(request.auth.uid)).exists()`) will be the *sole* authorization check required across all application data. This completely eliminates the need for `get()` calls on data documents for authorization purposes, making security rules atomic, simple, and highly performant. There is no hierarchical authorization dependency on parent documents or denormalization of 'ownerId' or 'members' maps within data documents, as all data is globally accessible to any authenticated administrator. \n\n2.  **Structural Segregation (Homogeneous Security Posture):** All documents across all collections will share the same security posture: read and write access will be restricted to authenticated administrators. This homogeneity allows for simple, unified security rules applied across collections. For entities that logically belong to a parent (e.g., `BankBranch` to `Bank`), they are structured as subcollections (e.g., `/banks/{bankId}/branches/{branchId}`). This naturally segregates the data, even though the fundamental authorization (admin-only) remains the same. Entities like `FinancialMetricHistory`, `Alert`, `PrioritySectorLendingAchievement`, and `QuarterlyFinancialSummary`, which can be global or specific to a bank/state/bankGroup, are placed in top-level collections. This is a conscious decision to accommodate their optional `bankId`/`stateId`/`bankGroupId` fields, as their security posture (admin-only) does not change based on their scope (global vs. specific). If different roles or access patterns were introduced for global vs. entity-specific records, further structural segregation would be necessary. \n\n3.  **QAPs (Rules are not Filters):** This structure ensures Query-Agnostic Rules (QAPs). Since all data is accessible to authenticated administrators, any `list` operation on any collection will retrieve all documents that the admin is authorized to see (which is all of them). For subcollections, a query like `db.collection('banks').doc(bankId).collection('branches')` inherently filters by `bankId`, which is QAP compliant. For top-level collections that include optional contextual IDs (like `FinancialMetricHistory` with `bankId` or `stateId`), administrators can issue queries like `db.collection('financial_metric_history').where('bankId', '==', 'someBankId')`. The security rules will not perform implicit filtering; they will either grant or deny the entire query based on the admin's authentication status, ensuring predictable behavior and easier debugging. The use of clear, descriptive paths and consistent naming conventions further enhances debuggability and maintainability."
+  }
+}
