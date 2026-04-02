@@ -19,7 +19,7 @@ export default function LoginPage() {
   const handleAuth = (e: React.FormEvent, type: 'login' | 'signup') => {
     e.preventDefault();
     setIsLoading(true);
-    // Mock authentication
+    // Mock authentication logic
     setTimeout(() => {
       setIsLoading(false);
       localStorage.setItem('vitt_visited', 'true');
@@ -43,7 +43,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#070707] relative overflow-hidden">
-      {/* Background Glows */}
+      {/* Background Neon Glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#07F1D6]/20 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#07F1D6]/10 rounded-full blur-[120px] animate-pulse delay-700" />
       
@@ -78,21 +78,21 @@ export default function LoginPage() {
               <TabsContent value="login">
                 <form onSubmit={(e) => handleAuth(e, 'login')} className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">ईमेल</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">ईमेल (Email)</Label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input placeholder="admin@vitt.com" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पासवर्ड</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पासवर्ड (Password)</Label>
                     <div className="relative">
                       <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input type="password" placeholder="••••••••" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
                     </div>
                   </div>
                   <Button disabled={isLoading} className="w-full h-14 rounded-2xl bg-[#07F1D6] text-[#070707] font-black text-lg shadow-[0_0_20px_rgba(7,241,214,0.3)] hover:scale-[1.02] transition-all">
-                    {isLoading ? "लॉगिन किया जा रहा है..." : "प्रवेश करें"}
+                    {isLoading ? "प्रमाणित किया जा रहा है..." : "प्रवेश करें (Login)"}
                   </Button>
                 </form>
               </TabsContent>
@@ -100,28 +100,28 @@ export default function LoginPage() {
               <TabsContent value="signup">
                 <form onSubmit={(e) => handleAuth(e, 'signup')} className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पूरा नाम</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पूरा नाम (Full Name)</Label>
                     <div className="relative">
                       <UserCircle2 className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="आपका नाम" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
+                      <Input placeholder="आपका नाम दर्ज करें" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">ईमेल</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">ईमेल (Email)</Label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input placeholder="email@example.com" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पासवर्ड</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#07F1D6]/70 ml-1">पासवर्ड (Password)</Label>
                     <div className="relative">
                       <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input type="password" placeholder="••••••••" className="h-14 pl-12 bg-black/40 border-white/10 rounded-2xl focus:ring-[#07F1D6]/50 text-white" required />
                     </div>
                   </div>
                   <Button disabled={isLoading} className="w-full h-14 rounded-2xl bg-[#07F1D6] text-[#070707] font-black text-lg shadow-[0_0_20px_rgba(7,241,214,0.3)] hover:scale-[1.02] transition-all">
-                    {isLoading ? "प्रोफाइल बनाई जा रही है..." : "अकाउंट बनाएं"}
+                    {isLoading ? "अकाउंट बनाया जा रहा है..." : "अकाउंट बनाएं (Sign Up)"}
                   </Button>
                 </form>
               </TabsContent>
