@@ -1,6 +1,7 @@
+
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell, Languages, Mic, MicOff, Loader2 } from 'lucide-react';
+import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -81,7 +82,6 @@ export function TopNav() {
     if (!searchQuery.trim()) return;
 
     setIsCrawling(true);
-    // Advanced Search Crawler Simulation
     setTimeout(() => {
       setIsCrawling(false);
       const bankResult = BANK_DETAILS.find(b => b.name.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -132,7 +132,6 @@ export function TopNav() {
         title: "वॉयस इनपुट प्राप्त",
         description: `खोजें: ${transcript}`,
       });
-      // Automatically trigger search after voice input
       setTimeout(() => handleSearch(), 500);
     };
     recognition.start();
