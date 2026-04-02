@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -20,6 +19,7 @@ import { GrowthMetrics } from '@/components/dashboard/growth-metrics';
 import { DataEntryForm } from '@/components/dashboard/data-entry-form';
 import { DigitalTransactions } from '@/components/dashboard/digital-transactions';
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
+import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { Toaster } from '@/components/ui/toaster';
 import { Loader2 } from 'lucide-react';
 
@@ -28,8 +28,7 @@ export default function Home() {
   const [isAuthChecking, setIsAuthChecking] = useState(true);
 
   useEffect(() => {
-    // In a real app with Firebase, we would check the auth state here.
-    // For now, we simulate a check. If it's the first visit and no user session, go to login.
+    // Check for authentication session or guest mode
     const hasVisited = localStorage.getItem('vitt_visited');
     if (!hasVisited) {
       router.push('/login');
@@ -93,6 +92,7 @@ export default function Home() {
           <p>© 2026 वित्त नियंत्रक - उन्नत वित्तीय संस्थान निगरानी प्रणाली</p>
         </footer>
       </main>
+      <AiChatbot />
       <Toaster />
     </div>
   );

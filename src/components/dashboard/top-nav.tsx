@@ -1,13 +1,13 @@
-
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell, Languages } from 'lucide-react';
+import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell, Languages, Mic, MicOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useState, useEffect } from 'react';
 import { useLanguage, LanguageCode } from '@/context/language-context';
 import { useTranslation } from '@/hooks/use-translation';
+import { SettingsDialog } from './settings-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,6 +42,9 @@ export function TopNav() {
   const { toast } = useToast();
   const [activeId, setActiveId] = useState('home');
   const [currentTime, setCurrentTime] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isListening, setIsListening] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { setLanguage } = useLanguage();
   const { t } = useTranslation();
 
@@ -61,6 +64,10 @@ export function TopNav() {
   }, []);
 
   const handleNavClick = (id: string, label: string) => {
+    if (id === 'settings') {
+      setIsSettingsOpen(true);
+      return;
+    }
     setActiveId(id);
     toast({
       title: `${label} सक्रिय`,
@@ -71,22 +78,25 @@ export function TopNav() {
   const handleSearch = () => {
     toast({
       title: "खोज सक्रिय",
-      description: "डेटाबेस में बैंक/शाखा की खोज की जा रही है...",
+      description: `"${searchQuery}" की खोज की जा रही है...`,
     });
   };
 
-  const handleProfileClick = () => {
-    toast({
-      title: "एडमिन प्रोफ़ाइल",
-      description: "एडमिन यूज़र लॉग इन है। सेटिंग्स खोलने के लिए क्लिक करें।",
-    });
-  };
-
-  const handleNotificationClick = () => {
-    toast({
-      title: "सूचनाएं",
-      description: "आपके पास 4 नई वित्तीय सूचनाएं हैं।",
-    });
+  const toggleVoiceSearch = () => {
+    if (!('webkitSpeechRecognition' in window)) {
+      toast({ description: "Browser not supported for voice" });
+      return;
+    }
+    const recognition = new (window as any).webkitSpeechRecognition();
+    recognition.lang = 'hi-IN';
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => setIsListening(false);
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      setSearchQuery(transcript);
+      toast({ title: "वॉयस इनपुट", description: transcript });
+    };
+    recognition.start();
   };
 
   const handleLanguageChange = (code: LanguageCode, label: string) => {
@@ -104,13 +114,12 @@ export function TopNav() {
           <h1 className="text-3xl font-black text-primary glow-text flex items-center gap-2 cursor-pointer transition-transform hover:scale-105" onClick={() => handleNavClick('home', t('home'))}>
             💰 {t('appTitle')}
           </h1>
-          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter cursor-pointer hover:bg-white/5 transition-colors"
-               onClick={() => toast({ title: "प्रोफ़ाइल एवं तिथि", description: `आज की तिथि: ${currentTime}` })}>
+          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-tighter cursor-pointer hover:bg-white/5 transition-colors">
             <Calendar className="h-3 w-3 text-primary animate-pulse" />
             <span>{currentTime || '15 मार्च 2026, सोमवार'}</span>
             <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
             <User className="h-3 w-3 text-primary" />
-            <span onClick={handleProfileClick} className="hover:text-primary transition-colors">{t('admin')} यूजर</span>
+            <span className="hover:text-primary transition-colors">{t('admin')} यूजर</span>
           </div>
         </div>
 
@@ -152,10 +161,6 @@ export function TopNav() {
               </Button>
             ))}
           </nav>
-          <Button variant="ghost" size="icon" onClick={handleNotificationClick} className="relative ml-2 text-white/60 hover:text-primary hover:bg-white/5 rounded-full h-10 w-10">
-            <Bell className="h-5 w-5" />
-            <span className="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full animate-ping" />
-          </Button>
         </div>
       </header>
 
@@ -167,9 +172,19 @@ export function TopNav() {
           />
           <Input 
             placeholder={t('searchPlaceholder')} 
-            className="pl-12 h-14 bg-secondary/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-12 pr-12 h-14 bg-secondary/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-primary/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium"
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleVoiceSearch}
+            className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-xl h-10 w-10 transition-all ${isListening ? 'text-red-500 bg-red-500/10' : 'text-muted-foreground hover:text-primary'}`}
+          >
+            {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+          </Button>
         </div>
         <Button 
           variant="outline" 
@@ -180,6 +195,8 @@ export function TopNav() {
           <span>{t('filterLabel')}</span>
         </Button>
       </div>
+
+      <SettingsDialog isOpen={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
     </div>
   );
 }
