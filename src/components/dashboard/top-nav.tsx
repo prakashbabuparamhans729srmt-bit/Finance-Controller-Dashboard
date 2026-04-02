@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages } from 'lucide-react';
