@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -39,9 +40,9 @@ export default function Home() {
 
   if (isAuthChecking) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
-        <Loader2 className="h-10 w-10 text-primary animate-spin" />
-        <p className="text-primary font-black uppercase tracking-[0.3em] text-[10px] animate-pulse">
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-4">
+        <Loader2 className="h-10 w-10 text-[#07F1D6] animate-spin" />
+        <p className="text-[#07F1D6] font-black uppercase tracking-[0.3em] text-[10px] animate-pulse">
           सिस्टम को प्रमाणित किया जा रहा है...
         </p>
       </div>
@@ -49,7 +50,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground selection:bg-primary/30">
+    <div className="flex min-h-screen bg-[#070707] text-white selection:bg-[#07F1D6]/30">
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar">
@@ -81,7 +82,7 @@ export default function Home() {
         <div className="grid grid-cols-1">
           <NPATrendChart />
         </div>
-        <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl glass-card">
+        <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
           <BankTable />
         </div>
         <BranchPerformance />
