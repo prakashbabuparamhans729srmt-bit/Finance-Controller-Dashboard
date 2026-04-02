@@ -34,7 +34,7 @@ const languagesList: { code: LanguageCode; label: string }[] = [
   { code: 'br', label: 'बड़ो (Bodo)' },
   { code: 'do', label: 'डोगरी (Dogri)' },
   { code: 'sd', label: 'सिन्धी (Sindhi)' },
-  { code: 'sat', label: 'संताली (Santhali)' },
+  { code: 'sat', label: 'সংताली (Santhali)' },
   { code: 'mai', label: 'मैथिली (Maithili)' },
   { code: 'sa', label: 'संस्कृतम् (Sanskrit)' },
 ];

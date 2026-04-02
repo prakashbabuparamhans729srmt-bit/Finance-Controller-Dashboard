@@ -8,7 +8,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageSquare, X, Send, Mic, MicOff, Bot, User, Sparkles, Loader2, Maximize2, Minimize2 } from 'lucide-react';
 import { chatWithAssistant } from '@/ai/flows/assistant-flow';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
 
 export function AiChatbot() {
   const [isOpen, setIsOpen] = useState(false);
