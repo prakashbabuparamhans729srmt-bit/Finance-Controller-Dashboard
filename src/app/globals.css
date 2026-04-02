@@ -93,3 +93,16 @@ body {
 .glass-card {
   @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-2xl;
 }
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
