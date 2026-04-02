@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Bell, Languages, Mic, MicOff } from 'lucide-react';
@@ -84,9 +85,18 @@ export function TopNav() {
 
   const toggleVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window)) {
-      toast({ description: "Browser not supported for voice" });
+      toast({
+        title: "क्षमा करें",
+        description: "आपका ब्राउज़र वॉयस इनपुट का समर्थन नहीं करता है।",
+      });
       return;
     }
+
+    if (isListening) {
+      setIsListening(false);
+      return;
+    }
+
     const recognition = new (window as any).webkitSpeechRecognition();
     recognition.lang = 'hi-IN';
     recognition.onstart = () => setIsListening(true);
@@ -94,7 +104,10 @@ export function TopNav() {
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
       setSearchQuery(transcript);
-      toast({ title: "वॉयस इनपुट", description: transcript });
+      toast({
+        title: "वॉयस इनपुट",
+        description: `खोजें: ${transcript}`,
+      });
     };
     recognition.start();
   };

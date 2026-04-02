@@ -22,6 +22,7 @@ export default function LoginPage() {
     // Mock authentication
     setTimeout(() => {
       setIsLoading(false);
+      localStorage.setItem('vitt_visited', 'true');
       toast({
         title: type === 'login' ? "लॉगिन सफल" : "पंजीकरण सफल",
         description: "आपका स्वागत है! डैशबोर्ड पर भेजा जा रहा है...",
@@ -31,6 +32,7 @@ export default function LoginPage() {
   };
 
   const handleGuestMode = () => {
+    localStorage.setItem('vitt_visited', 'true');
     toast({
       title: "गेस्ट मोड सक्रिय",
       description: "आप केवल देख सकते हैं। संपादन के लिए लॉगिन आवश्यक है।",

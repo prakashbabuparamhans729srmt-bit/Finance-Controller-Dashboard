@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useRef, useEffect } from 'react';
@@ -37,7 +38,10 @@ export function AiChatbot() {
     setIsTyping(true);
 
     try {
-      const response = await chatWithAssistant({ query: messageText });
+      const response = await chatWithAssistant({ 
+        query: messageText,
+        context: "The user is asking about the 'Vitt Niyantrak' banking dashboard which includes NPA tracking, RBI stats, bank data entry, and fraud alerts."
+      });
       setMessages(prev => [...prev, { role: 'bot', text: response.response }]);
     } catch (error) {
       toast({

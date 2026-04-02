@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from 'react';
@@ -17,6 +18,22 @@ interface SettingsDialogProps {
 export function SettingsDialog({ isOpen, onOpenChange }: SettingsDialogProps) {
   const { toast } = useToast();
   const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('dark');
+
+  const handleThemeChange = (newTheme: 'light' | 'dark' | 'system') => {
+    setTheme(newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (newTheme === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', prefersDark);
+    }
+    toast({
+      title: "थीम अपडेट",
+      description: `${newTheme} मोड सक्रिय किया गया।`,
+    });
+  };
 
   const handleSave = () => {
     toast({
@@ -47,24 +64,24 @@ export function SettingsDialog({ isOpen, onOpenChange }: SettingsDialogProps) {
             <div className="grid grid-cols-3 gap-3">
               <Button 
                 variant={theme === 'light' ? 'default' : 'outline'} 
-                onClick={() => setTheme('light')}
-                className="flex-col h-20 gap-2 rounded-2xl border-white/5"
+                onClick={() => handleThemeChange('light')}
+                className={`flex-col h-20 gap-2 rounded-2xl border-white/5 ${theme === 'light' ? 'bg-primary text-primary-foreground' : ''}`}
               >
                 <Sun className="h-5 w-5" />
                 <span className="text-xs">Light</span>
               </Button>
               <Button 
                 variant={theme === 'dark' ? 'default' : 'outline'} 
-                onClick={() => setTheme('dark')}
-                className="flex-col h-20 gap-2 rounded-2xl border-white/5"
+                onClick={() => handleThemeChange('dark')}
+                className={`flex-col h-20 gap-2 rounded-2xl border-white/5 ${theme === 'dark' ? 'bg-primary text-primary-foreground' : ''}`}
               >
                 <Moon className="h-5 w-5" />
                 <span className="text-xs">Dark</span>
               </Button>
               <Button 
                 variant={theme === 'system' ? 'default' : 'outline'} 
-                onClick={() => setTheme('system')}
-                className="flex-col h-20 gap-2 rounded-2xl border-white/5"
+                onClick={() => handleThemeChange('system')}
+                className={`flex-col h-20 gap-2 rounded-2xl border-white/5 ${theme === 'system' ? 'bg-primary text-primary-foreground' : ''}`}
               >
                 <Monitor className="h-5 w-5" />
                 <span className="text-xs">System</span>
