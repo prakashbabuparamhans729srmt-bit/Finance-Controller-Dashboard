@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -20,6 +19,7 @@ import { DataEntryForm } from '@/components/dashboard/data-entry-form';
 import { DigitalTransactions } from '@/components/dashboard/digital-transactions';
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { AiChatbot } from '@/components/dashboard/ai-chatbot';
+import { BranchPerformance } from '@/components/dashboard/branch-performance';
 import { Toaster } from '@/components/ui/toaster';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -30,8 +30,8 @@ export default function Home() {
   const [isAuthChecking, setIsAuthChecking] = useState(true);
 
   useEffect(() => {
-    // Advanced Auth Flow: Check for session or guest mode
-    const hasVisited = localStorage.getItem('vitt_visited');
+    // Auth Check logic
+    const hasVisited = typeof window !== 'undefined' ? localStorage.getItem('vitt_visited') : null;
     if (!hasVisited) {
       router.push('/login');
     } else {
@@ -69,6 +69,7 @@ export default function Home() {
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar relative">
+        {/* Futuristic Background Glows */}
         <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-[#07F1D6]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
         <div className="fixed bottom-0 left-64 w-[300px] h-[300px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
