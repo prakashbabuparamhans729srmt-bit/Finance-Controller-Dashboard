@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages, Activity } from 'lucide-react';
+import { Home, Landmark, CreditCard, BarChart3, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -52,6 +52,7 @@ export function TopNav() {
 
   useEffect(() => {
     const updateTime = () => {
+      // Defer date string generation to client side to avoid hydration mismatch
       setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
     };
     updateTime();
@@ -133,7 +134,7 @@ export function TopNav() {
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-4 text-[11px] font-black text-muted-foreground bg-black/40 px-5 py-2.5 rounded-full border border-white/10 w-fit uppercase tracking-[0.2em] shadow-lg">
               <Calendar className="h-4 w-4 text-[#07F1D6] animate-pulse" />
-              <span>{currentTime}</span>
+              <span>{currentTime || "लोड हो रहा है..."}</span>
               <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
               <User className="h-4 w-4 text-[#07F1D6]" />
               <span className="text-primary-foreground/80">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin User')}</span>
