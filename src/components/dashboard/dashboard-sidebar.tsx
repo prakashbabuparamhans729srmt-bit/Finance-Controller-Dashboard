@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight, User } from 'lucide-react';
@@ -7,12 +8,13 @@ import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { SettingsDialog } from './settings-dialog';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { initiateSignOut } from '@/firebase/non-blocking-login';
 
 export function DashboardSidebar() {
   const { toast } = useToast();
   const auth = useAuth();
+  const { user } = useUser();
   const [activeId, setActiveId] = useState('home');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { t } = useTranslation();
@@ -50,8 +52,8 @@ export function DashboardSidebar() {
       initiateSignOut(auth);
       toast({
         variant: "destructive",
-        title: "लॉगआउट प्रक्रिया",
-        description: "आप सुरक्षित रूप से लॉगआउट हो गए हैं। प्रोटोकॉल समाप्त किया गया।",
+        title: "प्रोटोकॉल समाप्त",
+        description: "आप सुरक्षित रूप से लॉगआउट हो गए हैं। 'A to Z Esh' सत्र समाप्त किया गया।",
       });
     } catch (error) {
       toast({
@@ -108,14 +110,14 @@ export function DashboardSidebar() {
 
       <div className="p-6 border-t border-white/5 space-y-4">
         <div 
-          onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स खोली जा रही हैं..." })}
+          onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स सक्रिय।" })}
           className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500 shadow-lg"
         >
           <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
             <User className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-black truncate group-hover:text-primary transition-colors">{t('admin')} यूजर</p>
+            <p className="text-sm font-black truncate group-hover:text-primary transition-colors">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin')}</p>
             <p className="text-[9px] font-bold opacity-50 uppercase tracking-widest">मुख्य नियंत्रक</p>
           </div>
         </div>
@@ -125,7 +127,7 @@ export function DashboardSidebar() {
           className="w-full justify-start gap-4 text-destructive/70 hover:text-destructive hover:bg-destructive/10 rounded-2xl h-12 px-4 transition-all"
         >
           <LogOut className="w-5 h-5" />
-          <span className="font-black uppercase text-[10px] tracking-widest">लॉगआउट</span>
+          <span className="font-black uppercase text-[10px] tracking-widest">प्रोटोकॉल समाप्त</span>
         </Button>
       </div>
       <SettingsDialog isOpen={isSettingsOpen} onOpenChange={setIsSettingsOpen} />

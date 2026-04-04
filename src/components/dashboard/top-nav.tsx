@@ -52,8 +52,12 @@ export function TopNav() {
 
   useEffect(() => {
     const updateTime = () => {
-      // Defer date string generation to client side to avoid hydration mismatch
-      setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
+      setCurrentTime(new Date().toLocaleDateString('hi-IN', { 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric', 
+        weekday: 'long' 
+      }));
     };
     updateTime();
     const timer = setInterval(updateTime, 60000);
