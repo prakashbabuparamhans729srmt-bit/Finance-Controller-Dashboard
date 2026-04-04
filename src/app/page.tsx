@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -33,7 +34,6 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
-    // Simulation of A to Z Esh system boot sequence
     const timers = [
       setTimeout(() => setBootPhase(1), 600),
       setTimeout(() => setBootPhase(2), 1400),
@@ -87,15 +87,21 @@ export default function Home() {
     <div className="flex min-h-screen bg-[#070707] text-white selection:bg-[#07F1D6]/30 overflow-hidden">
       <DashboardSidebar />
       
-      <main className="flex-1 p-4 md:p-8 space-y-12 overflow-y-auto max-h-screen custom-scrollbar relative">
+      <main className="flex-1 p-4 md:p-8 space-y-12 overflow-y-auto max-h-screen custom-scrollbar relative scroll-smooth">
         <div className="fixed top-0 right-0 w-[1000px] h-[1000px] bg-[#07F1D6]/5 rounded-full blur-[200px] pointer-events-none -z-10 animate-pulse-slow" />
         <div className="fixed bottom-0 left-64 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[180px] pointer-events-none -z-10" />
 
         <TopNav />
         
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
-          <GrowthMetrics />
-          <RBIStats />
+          <section id="metrics">
+            <GrowthMetrics />
+          </section>
+          
+          <section id="rbi">
+            <RBIStats />
+          </section>
+
           <MetricCards />
 
           <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
@@ -107,7 +113,9 @@ export default function Home() {
             </div>
           </div>
 
-          <FraudVillageTracker />
+          <section id="fraud">
+            <FraudVillageTracker />
+          </section>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <PrioritySectorTable />
@@ -119,14 +127,19 @@ export default function Home() {
             <SectorLoanChart />
           </div>
 
-          <NPATrendChart />
+          <section id="npa">
+            <NPATrendChart />
+          </section>
 
-          <div className="rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
+          <section id="banks" className="rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
             <BankTable />
-          </div>
+          </section>
 
           <BranchPerformance />
-          <DataEntryForm />
+          
+          <section id="reports">
+            <DataEntryForm />
+          </section>
           
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-[#07F1D6]/20 to-primary/20 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>

@@ -7,25 +7,36 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
+import { SettingsDialog } from './settings-dialog';
 
 export function DashboardSidebar() {
   const { toast } = useToast();
   const [activeId, setActiveId] = useState('home');
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { t } = useTranslation();
 
   const navItems = [
-    { id: 'home', icon: Home, label: t('home') },
-    { id: 'banks', icon: Landmark, label: t('banks') },
-    { id: 'rbi', icon: RbiIcon, label: t('rbi') },
-    { id: 'loans', icon: CreditCard, label: t('loans') },
-    { id: 'deposits', icon: PiggyBank, label: t('deposits') },
-    { id: 'npa', icon: BarChart3, label: t('npa') },
-    { id: 'reports', icon: FileText, label: t('reports') },
-    { id: 'settings', icon: Settings, label: t('settings') },
+    { id: 'home', icon: Home, label: t('home'), target: 'metrics' },
+    { id: 'banks', icon: Landmark, label: t('banks'), target: 'banks' },
+    { id: 'rbi', icon: RbiIcon, label: t('rbi'), target: 'rbi' },
+    { id: 'loans', icon: CreditCard, label: t('loans'), target: 'fraud' },
+    { id: 'npa', icon: BarChart3, label: t('npa'), target: 'npa' },
+    { id: 'reports', icon: FileText, label: t('reports'), target: 'reports' },
+    { id: 'settings', icon: Settings, label: t('settings'), target: null },
   ];
 
-  const handleNavClick = (id: string, label: string) => {
+  const handleNavClick = (id: string, label: string, target: string | null) => {
     setActiveId(id);
+    if (id === 'settings') {
+      setIsSettingsOpen(true);
+      return;
+    }
+    if (target) {
+      const element = document.getElementById(target);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
     toast({
       title: `${label} सक्रिय`,
       description: `आप अब ${label} अनुभाग में हैं।`,
@@ -38,6 +49,7 @@ export function DashboardSidebar() {
       title: "लॉगआउट",
       description: "आप सुरक्षित रूप से लॉगआउट हो गए हैं।",
     });
+    // In a real app, you would call auth.signOut()
   };
 
   const handleLogoClick = () => {
@@ -67,7 +79,7 @@ export function DashboardSidebar() {
           <Button
             key={item.id}
             variant="ghost"
-            onClick={() => handleNavClick(item.id, item.label)}
+            onClick={() => handleNavClick(item.id, item.label, item.target)}
             className={cn(
               "w-full justify-between h-12 px-4 rounded-2xl transition-all duration-500 group relative overflow-hidden",
               activeId === item.id 
@@ -106,6 +118,7 @@ export function DashboardSidebar() {
           <span className="font-black uppercase text-[10px] tracking-widest">लॉगआउट</span>
         </Button>
       </div>
+      <SettingsDialog isOpen={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
     </aside>
   );
 }

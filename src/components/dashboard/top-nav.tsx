@@ -1,6 +1,7 @@
+
 "use client"
 
-import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages } from 'lucide-react';
+import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -8,7 +9,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage, LanguageCode } from '@/context/language-context';
 import { useTranslation } from '@/hooks/use-translation';
 import { SettingsDialog } from './settings-dialog';
-import { BANK_DETAILS, DASHBOARD_METRICS } from '@/app/lib/mock-data';
+import { BANK_DETAILS } from '@/app/lib/mock-data';
 import { useUser } from '@/firebase';
 import {
   DropdownMenu,
@@ -42,24 +43,30 @@ export function TopNav() {
   const { t } = useTranslation();
 
   const navItems = [
-    { id: 'home', icon: Home, label: t('home') },
-    { id: 'banks', icon: Landmark, label: t('banks') },
-    { id: 'rbi', icon: Landmark, label: t('rbi') },
-    { id: 'loans', icon: CreditCard, label: t('loans') },
-    { id: 'deposits', icon: PiggyBank, label: t('deposits') },
-    { id: 'npa', icon: BarChart3, label: t('npa') },
+    { id: 'home', icon: Home, label: t('home'), target: 'metrics' },
+    { id: 'banks', icon: Landmark, label: t('banks'), target: 'banks' },
+    { id: 'rbi', icon: Landmark, label: t('rbi'), target: 'rbi' },
+    { id: 'loans', icon: CreditCard, label: t('loans'), target: 'fraud' },
+    { id: 'npa', icon: BarChart3, label: t('npa'), target: 'npa' },
   ];
 
   useEffect(() => {
-    setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
+    const updateTime = () => {
+      setCurrentTime(new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }));
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 60000);
+    return () => clearInterval(timer);
   }, []);
 
-  const handleNavClick = (id: string, label: string) => {
-    if (id === 'settings') {
-      setIsSettingsOpen(true);
-      return;
-    }
+  const handleNavClick = (id: string, label: string, target?: string) => {
     setActiveId(id);
+    if (target) {
+      const element = document.getElementById(target);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
     toast({
       title: `${label} सक्रिय`,
       description: `आप अब ${label} सेक्शन देख रहे हैं।`,
@@ -76,12 +83,14 @@ export function TopNav() {
       if (bankResult) {
         toast({
           title: "खोज परिणाम सफल",
-          description: `${bankResult.name} का डेटा मिल गया है।`,
+          description: `${bankResult.name} का डेटा मिल गया है। सिस्टम वहां स्क्रॉल कर रहा है।`,
         });
+        const banksEl = document.getElementById('banks');
+        if (banksEl) banksEl.scrollIntoView({ behavior: 'smooth' });
       } else {
         toast({
           title: "खोज सक्रिय",
-          description: `"${searchQuery}" के लिए कोई सटीक परिणाम नहीं मिला।`,
+          description: `"${searchQuery}" के लिए कोई सटीक परिणाम नहीं मिला। वैश्विक डेटाबेस स्कैन किया जा रहा है।`,
         });
       }
     }, 1500);
@@ -121,12 +130,18 @@ export function TopNav() {
             <span className="bg-[#07F1D6]/10 p-3 rounded-2xl border border-[#07F1D6]/20 shadow-xl">🏦</span>
             {t('appTitle')}
           </h1>
-          <div className="flex items-center gap-4 text-[11px] font-black text-muted-foreground bg-black/40 px-5 py-2.5 rounded-full border border-white/10 w-fit uppercase tracking-[0.2em] shadow-lg">
-            <Calendar className="h-4 w-4 text-[#07F1D6] animate-pulse" />
-            <span>{currentTime}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
-            <User className="h-4 w-4 text-[#07F1D6]" />
-            <span className="text-primary-foreground/80">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin User')}</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-4 text-[11px] font-black text-muted-foreground bg-black/40 px-5 py-2.5 rounded-full border border-white/10 w-fit uppercase tracking-[0.2em] shadow-lg">
+              <Calendar className="h-4 w-4 text-[#07F1D6] animate-pulse" />
+              <span>{currentTime}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+              <User className="h-4 w-4 text-[#07F1D6]" />
+              <span className="text-primary-foreground/80">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin User')}</span>
+            </div>
+            <div className="flex items-center gap-2 text-[9px] font-black text-green-400 bg-green-500/10 px-4 py-2 rounded-full border border-green-500/20 uppercase tracking-[0.3em]">
+              <Activity className="h-3 w-3 animate-pulse" />
+              SYSTEM LIVE: A TO Z ESH PROTOCOL
+            </div>
           </div>
         </div>
 
@@ -152,7 +167,7 @@ export function TopNav() {
               <Button
                 key={item.id}
                 variant={activeId === item.id ? 'default' : 'ghost'}
-                onClick={() => handleNavClick(item.id, item.label)}
+                onClick={() => handleNavClick(item.id, item.label, item.target)}
                 className={`rounded-2xl h-12 px-6 gap-3 transition-all font-black uppercase text-[10px] tracking-widest ${
                   activeId === item.id 
                   ? "bg-[#07F1D6] text-[#070707] shadow-[0_0_30px_rgba(7,241,214,0.4)]" 
@@ -193,7 +208,7 @@ export function TopNav() {
           </div>
         </div>
         <Button 
-          variant="outline" onClick={() => toast({ title: "फ़िल्टर सक्रिय" })}
+          variant="outline" onClick={() => toast({ title: "फ़िल्टर सक्रिय", description: "उन्नत फ़िल्टरिंग सक्रिय हो गई है।" })}
           className="h-16 rounded-3xl gap-4 border-white/10 bg-[#161C21]/40 text-white hover:bg-[#07F1D6]/10 px-8 transition-all font-black shadow-2xl backdrop-blur-md"
         >
           <Filter className="h-6 w-6" />
