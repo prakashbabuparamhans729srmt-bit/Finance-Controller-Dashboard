@@ -22,6 +22,7 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
 
+  // Redirect if already authenticated
   useEffect(() => {
     if (user && !isUserLoading) {
       router.push('/');
