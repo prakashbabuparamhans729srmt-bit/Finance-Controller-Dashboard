@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -21,7 +20,7 @@ import { DigitalTransactions } from '@/components/dashboard/digital-transactions
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { BranchPerformance } from '@/components/dashboard/branch-performance';
-import { Loader2, ShieldCheck, Cpu, Zap, Lock, Globe } from 'lucide-react';
+import { Loader2, ShieldCheck, Cpu, Zap, Lock, Globe, Terminal } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useUser } from '@/firebase';
 
@@ -30,6 +29,7 @@ export default function Home() {
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
   const [bootPhase, setBootPhase] = useState(0);
+  const [logs, setLogs] = useState<string[]>([]);
 
   // Authenticated redirect logic
   useEffect(() => {
@@ -38,13 +38,32 @@ export default function Home() {
     }
   }, [isUserLoading, user, router]);
 
-  // A to Z Esh Boot Sequence
+  // A to Z Esh Boot Sequence & Log Simulation
   useEffect(() => {
     if (user && !isUserLoading) {
+      const logSequence = [
+        "Initializing A to Z Esh Core...",
+        "Establishing Secure Node: Bharat-Central",
+        "Loading Encryption Keys (AES-512)...",
+        "Syncing with RBI Mainframe...",
+        "Activating AI Core: Vitt Sahayak...",
+        "Protocol A to Z Esh: FULLY ACTIVE"
+      ];
+
+      let currentLogIndex = 0;
+      const logInterval = setInterval(() => {
+        if (currentLogIndex < logSequence.length) {
+          setLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${logSequence[currentLogIndex]}`]);
+          currentLogIndex++;
+        } else {
+          clearInterval(logInterval);
+        }
+      }, 400);
+
       const timers = [
         setTimeout(() => setBootPhase(1), 800),
         setTimeout(() => setBootPhase(2), 1600),
-        setTimeout(() => setBootPhase(3), 2400),
+        setTimeout(() => setBootPhase(3), 2800),
       ];
       
       const welcomeTimer = setTimeout(() => {
@@ -54,14 +73,15 @@ export default function Home() {
             description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
           });
         }
-      }, 2500);
+      }, 3000);
 
       return () => {
         timers.forEach(clearTimeout);
         clearTimeout(welcomeTimer);
+        clearInterval(logInterval);
       };
     }
-  }, [user, isUserLoading, toast]);
+  }, [user, isUserLoading, toast, bootPhase]);
 
   // Loading Screen for A to Z Esh Protocol
   if (isUserLoading || (user && bootPhase < 3)) {
@@ -87,13 +107,23 @@ export default function Home() {
             <h2 className="text-[#07F1D6] font-black uppercase tracking-[1em] text-lg glow-text">
               A TO Z ESH PROTOCOL
             </h2>
-            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-8 py-3 bg-white/5 rounded-full border border-white/10 min-w-[350px] justify-center backdrop-blur-md">
+            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-8 py-3 bg-white/5 rounded-full border border-white/10 min-w-[400px] justify-center backdrop-blur-md">
               <Cpu className="h-4 w-4 animate-pulse" />
               {!user && "Authenticating Admin..."}
               {user && bootPhase === 0 && "Initializing Core Systems..."}
               {user && bootPhase === 1 && "Syncing Encryption Keys..."}
               {user && bootPhase === 2 && "Activating AI Core: Vitt Sahayak..."}
             </div>
+          </div>
+
+          {/* Real-time Boot Logs */}
+          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-32 overflow-hidden shadow-2xl">
+            {logs.map((log, i) => (
+              <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
+                <span className="text-[#07F1D6]/20">&gt;&gt;</span>
+                <span className="opacity-80">{log}</span>
+              </div>
+            ))}
           </div>
           
           <div className="grid grid-cols-3 gap-8 px-4 opacity-40">
@@ -128,6 +158,29 @@ export default function Home() {
         <TopNav />
         
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+          {/* Active Protocol Status Header */}
+          <div className="flex items-center justify-between p-6 bg-[#14181B]/40 border border-white/5 rounded-[2rem] backdrop-blur-xl group hover:border-[#07F1D6]/20 transition-all">
+            <div className="flex items-center gap-6">
+              <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-transform">
+                <Terminal className="h-6 w-6 text-primary" />
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-primary">A TO Z ESH ACTIVE</h4>
+                <p className="text-[10px] text-muted-foreground font-bold">Secure Monitoring Session: {user.uid.slice(0, 12)}... [STABLE]</p>
+              </div>
+            </div>
+            <div className="hidden md:flex items-center gap-8">
+              <div className="text-right">
+                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground opacity-50">LATENCY</p>
+                <p className="text-xs font-bold text-green-400">12ms</p>
+              </div>
+              <div className="text-right">
+                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground opacity-50">NODE</p>
+                <p className="text-xs font-bold text-primary">BHARAT-01</p>
+              </div>
+            </div>
+          </div>
+
           <section id="metrics">
             <GrowthMetrics />
           </section>

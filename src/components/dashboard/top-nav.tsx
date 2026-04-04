@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Home, Landmark, CreditCard, BarChart3, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages, Activity } from 'lucide-react';
+import { Home, Landmark, CreditCard, BarChart3, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages, Activity, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -143,9 +143,9 @@ export function TopNav() {
               <User className="h-4 w-4 text-[#07F1D6]" />
               <span className="text-primary-foreground/80">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin User')}</span>
             </div>
-            <div className="flex items-center gap-2 text-[9px] font-black text-green-400 bg-green-500/10 px-4 py-2 rounded-full border border-green-500/20 uppercase tracking-[0.3em]">
-              <Activity className="h-3 w-3 animate-pulse" />
-              SYSTEM LIVE: A TO Z ESH PROTOCOL
+            <div className="flex items-center gap-2 text-[9px] font-black text-[#07F1D6] bg-[#07F1D6]/10 px-4 py-2 rounded-full border border-[#07F1D6]/20 uppercase tracking-[0.3em] animate-pulse-glow">
+              <Zap className="h-3 w-3 animate-bounce" />
+              A TO Z ESH PROTOCOL LIVE
             </div>
           </div>
         </div>
