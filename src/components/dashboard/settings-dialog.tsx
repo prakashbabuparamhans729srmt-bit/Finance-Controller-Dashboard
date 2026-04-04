@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from 'react';
@@ -6,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Monitor, Moon, Sun, ShieldCheck, Bell, Languages } from "lucide-react";
+import { Monitor, Moon, Sun, ShieldCheck, Bell, Languages, Cog } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface SettingsDialogProps {
@@ -44,36 +45,36 @@ export function SettingsDialog({ isOpen, onOpenChange }: SettingsDialogProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-[#14181B]/95 backdrop-blur-2xl border-white/10 rounded-[2.5rem] text-white overflow-hidden shadow-[0_0_50px_rgba(7,241,214,0.15)]">
-        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#07F1D6] to-transparent opacity-50" />
+      <DialogContent className="max-w-md bg-[#14181B]/95 backdrop-blur-2xl border-white/10 rounded-[2.5rem] text-white overflow-hidden shadow-[0_0_60px_rgba(7,241,214,0.2)] animate-in zoom-in-95 duration-300">
+        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#07F1D6] to-transparent opacity-60" />
         
-        <DialogHeader className="pt-6">
-          <DialogTitle className="text-2xl font-black flex items-center gap-3">
-            <div className="p-3 bg-[#07F1D6]/10 rounded-2xl border border-[#07F1D6]/20">
-              <ShieldCheck className="h-6 w-6 text-[#07F1D6]" />
+        <DialogHeader className="pt-8 px-6">
+          <DialogTitle className="text-2xl font-black flex items-center gap-4">
+            <div className="p-3 bg-[#07F1D6]/15 rounded-2xl border border-[#07F1D6]/30 shadow-[0_0_15px_rgba(7,241,214,0.2)]">
+              <Cog className="h-6 w-6 text-[#07F1D6] animate-spin-slow" />
             </div>
             सिस्टम सेटिंग्स (Settings)
           </DialogTitle>
-          <DialogDescription className="font-bold text-muted-foreground/60 uppercase text-[10px] tracking-widest pl-14">
-            डैशबोर्ड प्रोटोकॉल अनुकूलन
+          <DialogDescription className="font-bold text-muted-foreground/50 uppercase text-[10px] tracking-[0.25em] pl-16">
+            A to Z Esh DASHBOARD PROTOCOL
           </DialogDescription>
         </DialogHeader>
 
-        <div className="py-6 space-y-8">
-          <section className="space-y-4 px-1">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#07F1D6]/70 flex items-center gap-2">
-              <Sun className="h-3 w-3" /> डिस्प्ले मोड (Appearance)
+        <div className="py-8 space-y-8 px-6">
+          <section className="space-y-5">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#07F1D6]/80 flex items-center gap-3">
+              <Sun className="h-3 w-3" /> अपीयरेंस (Appearance)
             </h4>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-4">
               {(['light', 'dark', 'system'] as const).map((mode) => (
                 <Button 
                   key={mode}
                   variant={theme === mode ? 'default' : 'outline'} 
                   onClick={() => handleThemeChange(mode)}
-                  className={`flex-col h-24 gap-2 rounded-3xl border-white/5 transition-all duration-500 ${
+                  className={`flex-col h-24 gap-2 rounded-3xl border-white/5 transition-all duration-500 hover:scale-105 ${
                     theme === mode 
-                    ? 'bg-[#07F1D6] text-[#070707] shadow-[0_0_15px_rgba(7,241,214,0.4)]' 
-                    : 'bg-black/40 hover:bg-[#07F1D6]/10 hover:border-[#07F1D6]/30'
+                    ? 'bg-[#07F1D6] text-[#070707] shadow-[0_0_20px_rgba(7,241,214,0.4)] border-transparent' 
+                    : 'bg-black/40 hover:bg-[#07F1D6]/15 hover:border-[#07F1D6]/40'
                   }`}
                 >
                   {mode === 'light' && <Sun className="h-6 w-6" />}
@@ -85,38 +86,38 @@ export function SettingsDialog({ isOpen, onOpenChange }: SettingsDialogProps) {
             </div>
           </section>
 
-          <Separator className="bg-white/5" />
+          <Separator className="bg-white/10" />
 
-          <section className="space-y-5 px-1">
-            <div className="flex items-center justify-between group">
+          <section className="space-y-6">
+            <div className="flex items-center justify-between group cursor-pointer">
               <div className="space-y-1">
                 <Label className="text-sm font-black tracking-tight group-hover:text-[#07F1D6] transition-colors">स्मार्ट सूचनाएं (Smart Alerts)</Label>
-                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest opacity-50">NPA थ्रेसहोल्ड एवं सुरक्षा अलर्ट</p>
+                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] opacity-50">NPA थ्रेसहोल्ड एवं सुरक्षा अलर्ट</p>
               </div>
               <Switch defaultChecked className="data-[state=checked]:bg-[#07F1D6]" />
             </div>
             
-            <div className="flex items-center justify-between group">
+            <div className="flex items-center justify-between group cursor-pointer">
               <div className="space-y-1">
                 <Label className="text-sm font-black tracking-tight group-hover:text-[#07F1D6] transition-colors">एआई वित्त सहायक (Vitt Sahayak)</Label>
-                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest opacity-50">वॉयस कमांड और प्रेडिक्टिव एनालिसिस</p>
+                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] opacity-50">वॉयस कमांड और प्रेडिक्टिव एनालिसिस</p>
               </div>
               <Switch defaultChecked className="data-[state=checked]:bg-[#07F1D6]" />
             </div>
 
-            <div className="flex items-center justify-between group">
+            <div className="flex items-center justify-between group cursor-pointer">
               <div className="space-y-1">
-                <Label className="text-sm font-black tracking-tight group-hover:text-[#07F1D6] transition-colors">बहुभाषी समर्थन (Multilingual)</Label>
-                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest opacity-50">क्षेत्रीय भाषाओं में इंटरफ़ेस</p>
+                <Label className="text-sm font-black tracking-tight group-hover:text-[#07F1D6] transition-colors">उच्च सुरक्षा मोड (Secure Mode)</Label>
+                <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] opacity-50">एन्क्रिप्टेड डेटा चैनल और बायोमेट्रिक्स</p>
               </div>
               <Switch defaultChecked className="data-[state=checked]:bg-[#07F1D6]" />
             </div>
           </section>
         </div>
 
-        <div className="flex gap-4 mt-2 pb-2">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} className="flex-1 rounded-2xl h-14 font-black uppercase text-[10px] tracking-widest hover:bg-white/5 transition-all">रद्द करें</Button>
-          <Button onClick={handleSave} className="flex-1 rounded-2xl h-14 bg-[#07F1D6] text-[#070707] font-black text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(7,241,214,0.3)] hover:scale-[1.03] active:scale-95 transition-all">
+        <div className="flex gap-4 p-6 bg-black/20">
+          <Button variant="ghost" onClick={() => onOpenChange(false)} className="flex-1 rounded-2xl h-14 font-black uppercase text-[10px] tracking-widest hover:bg-white/10 transition-all">रद्द करें</Button>
+          <Button onClick={handleSave} className="flex-1 rounded-2xl h-14 bg-[#07F1D6] text-[#070707] font-black text-xs uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(7,241,214,0.3)] hover:scale-[1.03] active:scale-95 transition-all">
             प्रोटोकॉल सहेजें
           </Button>
         </div>
