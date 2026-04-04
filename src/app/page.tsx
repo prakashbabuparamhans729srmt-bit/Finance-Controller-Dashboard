@@ -120,7 +120,7 @@ export default function Home() {
           <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-32 overflow-hidden shadow-2xl">
             {logs.map((log, i) => (
               <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
-                <span className="text-[#07F1D6]/20">&gt;&gt;</span>
+                <span className="text-[#07F1D6]/20">{'>>'}</span>
                 <span className="opacity-80">{log}</span>
               </div>
             ))}
