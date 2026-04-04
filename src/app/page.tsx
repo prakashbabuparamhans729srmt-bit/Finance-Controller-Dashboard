@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -30,7 +31,7 @@ export default function Home() {
   const [isAuthChecking, setIsAuthChecking] = useState(true);
 
   useEffect(() => {
-    // Auth Check logic
+    // A to Z Flow: Auth Check
     const hasVisited = typeof window !== 'undefined' ? localStorage.getItem('vitt_visited') : null;
     if (!hasVisited) {
       router.push('/login');
@@ -39,26 +40,28 @@ export default function Home() {
         setIsAuthChecking(false);
         const isGuest = localStorage.getItem('vitt_guest') === 'true';
         toast({
-          title: isGuest ? "स्वागत है (Guest)" : "सिस्टम लॉगिन सफल",
-          description: "उन्नत निगरानी प्रोटोकॉल सक्रिय कर दिया गया है।",
+          title: isGuest ? "स्वागत है (Guest Mode)" : "सिस्टम लॉगिन सफल",
+          description: "उन्नत निगरानी प्रोटोकॉल 'A to Z Esh' सक्रिय कर दिया गया है।",
         });
-      }, 800);
+      }, 1000);
       return () => clearTimeout(timer);
     }
   }, [router, toast]);
 
   if (isAuthChecking) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-4">
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-6">
         <div className="relative">
-          <Loader2 className="h-12 w-12 text-[#07F1D6] animate-spin" />
-          <div className="absolute inset-0 blur-lg bg-[#07F1D6]/20 animate-pulse" />
+          <div className="absolute inset-0 blur-[40px] bg-[#07F1D6]/30 animate-pulse rounded-full" />
+          <Loader2 className="h-16 w-16 text-[#07F1D6] animate-spin relative z-10" />
         </div>
-        <div className="text-center space-y-1">
-          <p className="text-[#07F1D6] font-black uppercase tracking-[0.4em] text-[10px] animate-pulse">
-            सिस्टम को प्रमाणित किया जा रहा है...
+        <div className="text-center space-y-2 animate-in fade-in zoom-in duration-1000">
+          <h2 className="text-[#07F1D6] font-black uppercase tracking-[0.5em] text-sm glow-text">
+            सिस्टम को प्रमाणित किया जा रहा है
+          </h2>
+          <p className="text-muted-foreground text-[10px] uppercase tracking-widest font-bold opacity-50">
+            Secure Banking Protocol v4.0 • A to Z Esh Flow
           </p>
-          <p className="text-muted-foreground text-[8px] uppercase tracking-widest font-bold opacity-50">Secure Banking Protocol v4.0</p>
         </div>
       </div>
     );
@@ -70,72 +73,60 @@ export default function Home() {
       
       <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar relative">
         {/* Futuristic Background Glows */}
-        <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-[#07F1D6]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="fixed bottom-0 left-64 w-[300px] h-[300px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+        <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-[#07F1D6]/5 rounded-full blur-[150px] pointer-events-none -z-10" />
+        <div className="fixed bottom-0 left-64 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10" />
 
         <TopNav />
         
-        <div className="animate-in fade-in slide-in-from-top-4 duration-500">
+        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-6 duration-1000">
           <GrowthMetrics />
-        </div>
-
-        <div className="animate-in fade-in slide-in-from-left-4 duration-700 delay-100">
           <RBIStats />
-        </div>
-
-        <div className="animate-in fade-in slide-in-from-right-4 duration-700 delay-200">
           <MetricCards />
-        </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-5 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-          <div className="xl:col-span-3">
-            <GeographicView />
+          <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
+            <div className="xl:col-span-3">
+              <GeographicView />
+            </div>
+            <div className="xl:col-span-2">
+              <AlertsSection />
+            </div>
           </div>
-          <div className="xl:col-span-2">
-            <AlertsSection />
-          </div>
-        </div>
 
-        <div className="animate-in fade-in duration-1000 delay-400">
           <FraudVillageTracker />
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <PrioritySectorTable />
-          <BankGroupTable />
-        </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <PrioritySectorTable />
+            <BankGroupTable />
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <DigitalTransactions />
-          <SectorLoanChart />
-        </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <DigitalTransactions />
+            <SectorLoanChart />
+          </div>
 
-        <div className="grid grid-cols-1">
           <NPATrendChart />
-        </div>
 
-        <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
-          <BankTable />
-        </div>
+          <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
+            <BankTable />
+          </div>
 
-        <BranchPerformance />
-        
-        <div className="animate-in zoom-in duration-700">
+          <BranchPerformance />
           <DataEntryForm />
+          <QuickActions />
         </div>
-        
-        <QuickActions />
 
-        <footer className="pt-12 pb-6 border-t border-white/5 text-center">
-          <p className="text-muted-foreground text-[10px] font-black tracking-[0.3em] uppercase opacity-50 mb-1">
-            © 2026 वित्त नियंत्रक - उन्नत वित्तीय संस्थान निगरानी प्रणाली
-          </p>
-          <div className="flex items-center justify-center gap-4 text-[8px] font-bold text-primary/40 uppercase tracking-widest">
-            <span>Server Status: Optimal</span>
-            <span className="h-1 w-1 rounded-full bg-primary/40" />
-            <span>Encryption: AES-256</span>
-            <span className="h-1 w-1 rounded-full bg-primary/40" />
-            <span>Region: India Central</span>
+        <footer className="pt-16 pb-8 border-t border-white/5 text-center">
+          <div className="inline-block px-6 py-2 bg-white/5 rounded-full border border-white/10 mb-4">
+            <p className="text-muted-foreground text-[10px] font-black tracking-[0.3em] uppercase opacity-70">
+              © 2026 वित्त नियंत्रक - उन्नत वित्तीय संस्थान निगरानी प्रणाली
+            </p>
+          </div>
+          <div className="flex items-center justify-center gap-6 text-[8px] font-bold text-primary/40 uppercase tracking-widest">
+            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" /> Server Status: Optimal</span>
+            <span className="h-1 w-1 rounded-full bg-white/10" />
+            <span>Encryption: AES-256 (Military Grade)</span>
+            <span className="h-1 w-1 rounded-full bg-white/10" />
+            <span>Region: India Central • A to Z Flow Active</span>
           </div>
         </footer>
       </main>
