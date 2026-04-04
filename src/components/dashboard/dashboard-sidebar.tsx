@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight, User } from 'lucide-react';
@@ -8,9 +7,12 @@ import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { SettingsDialog } from './settings-dialog';
+import { useAuth } from '@/firebase';
+import { initiateSignOut } from '@/firebase/non-blocking-login';
 
 export function DashboardSidebar() {
   const { toast } = useToast();
+  const auth = useAuth();
   const [activeId, setActiveId] = useState('home');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { t } = useTranslation();
@@ -44,12 +46,20 @@ export function DashboardSidebar() {
   };
 
   const handleLogout = () => {
-    toast({
-      variant: "destructive",
-      title: "लॉगआउट",
-      description: "आप सुरक्षित रूप से लॉगआउट हो गए हैं।",
-    });
-    // In a real app, you would call auth.signOut()
+    try {
+      initiateSignOut(auth);
+      toast({
+        variant: "destructive",
+        title: "लॉगआउट प्रक्रिया",
+        description: "आप सुरक्षित रूप से लॉगआउट हो गए हैं। प्रोटोकॉल समाप्त किया गया।",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "त्रुटि",
+        description: "लॉगआउट करने में समस्या हुई।",
+      });
+    }
   };
 
   const handleLogoClick = () => {

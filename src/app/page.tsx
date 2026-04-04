@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -29,33 +28,42 @@ export default function Home() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
-  const [isMounted, setIsMounted] = useState(false);
   const [bootPhase, setBootPhase] = useState(0);
 
+  // Authenticated redirect logic
   useEffect(() => {
-    setIsMounted(true);
-    // Simulated A to Z Esh Boot Sequence
-    const timers = [
-      setTimeout(() => setBootPhase(1), 800),
-      setTimeout(() => setBootPhase(2), 1600),
-      setTimeout(() => setBootPhase(3), 2400),
-    ];
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  useEffect(() => {
-    if (isMounted && !isUserLoading && !user) {
+    if (!isUserLoading && !user) {
       router.push('/login');
-    } else if (isMounted && !isUserLoading && user && bootPhase === 3) {
-      toast({
-        title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
-        description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
-      });
     }
-  }, [isMounted, isUserLoading, user, router, toast, bootPhase]);
+  }, [isUserLoading, user, router]);
 
-  // Loading Screen for A to Z Esh Protocol
-  if (!isMounted || isUserLoading || bootPhase < 3) {
+  // A to Z Esh Boot Sequence - only runs if user is authenticated
+  useEffect(() => {
+    if (user && !isUserLoading) {
+      const timers = [
+        setTimeout(() => setBootPhase(1), 800),
+        setTimeout(() => setBootPhase(2), 1600),
+        setTimeout(() => setBootPhase(3), 2400),
+      ];
+      
+      const welcomeTimer = setTimeout(() => {
+        if (bootPhase === 0) { // Only toast once when boot finishes
+           toast({
+            title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+            description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
+          });
+        }
+      }, 2500);
+
+      return () => {
+        timers.forEach(clearTimeout);
+        clearTimeout(welcomeTimer);
+      };
+    }
+  }, [user, isUserLoading, toast, bootPhase]);
+
+  // Loading Screen for A to Z Esh Protocol / Auth Check
+  if (isUserLoading || (user && bootPhase < 3)) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8">
         <div className="relative">
@@ -71,9 +79,10 @@ export default function Home() {
             </h2>
             <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-6 py-2 bg-white/5 rounded-full border border-white/10 min-w-[300px] justify-center">
               <Cpu className="h-4 w-4 animate-pulse" />
-              {bootPhase === 0 && "Initializing Core Systems..."}
-              {bootPhase === 1 && "Syncing Encryption Keys..."}
-              {bootPhase === 2 && "Activating AI Core: Vitt Sahayak..."}
+              {!user && "Authenticating Admin..."}
+              {user && bootPhase === 0 && "Initializing Core Systems..."}
+              {user && bootPhase === 1 && "Syncing Encryption Keys..."}
+              {user && bootPhase === 2 && "Activating AI Core: Vitt Sahayak..."}
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-muted-foreground/30 text-[10px] uppercase tracking-[0.5em] font-black">
@@ -84,6 +93,9 @@ export default function Home() {
       </div>
     );
   }
+
+  // Final check: if no user after loading, wait for redirect
+  if (!user) return null;
 
   return (
     <div className="flex min-h-screen bg-[#070707] text-white selection:bg-[#07F1D6]/30 overflow-hidden">
