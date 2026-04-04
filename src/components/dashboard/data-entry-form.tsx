@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,24 +6,53 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { FileEdit, Send, Plus, Target, ShieldAlert, Loader2 } from "lucide-react";
+import { FileEdit, Send, Target, ShieldAlert, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useFirestore } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 
 export function DataEntryForm() {
   const { toast } = useToast();
+  const db = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedBank, setSelectedBank] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    deposits: "",
+    loans: "",
+    npaAmount: "",
+    branches: "",
+    headquarters: ""
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    
+    const bankRef = collection(db, 'banks');
+    const newBankData = {
+      id: crypto.randomUUID(),
+      name: formData.name || selectedBank,
+      totalDepositsAmount: Number(formData.deposits),
+      totalLoansAmount: Number(formData.loans),
+      npaAmount: Number(formData.npaAmount),
+      numberOfBranches: Number(formData.branches),
+      headquarters: formData.headquarters,
+      bankGroupId: "public_sector", // Default
+      lastUpdatedDate: new Date().toISOString()
+    };
+
+    addDocumentNonBlocking(bankRef, newBankData);
+
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
         title: "डेटा सफलतापूर्वक अपडेट",
-        description: `${selectedBank || 'बैंक'} का नया वित्तीय विवरण सिस्टम में दर्ज कर लिया गया है।`,
+        description: `${newBankData.name} का नया वित्तीय विवरण सिस्टम में दर्ज कर लिया गया है।`,
       });
-    }, 1500);
+      setFormData({ name: "", deposits: "", loans: "", npaAmount: "", branches: "", headquarters: "" });
+    }, 1000);
   };
 
   const handleBenchmarkClick = () => {
@@ -69,27 +97,61 @@ export function DataEntryForm() {
           </div>
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">बैंक का नाम (नया)</Label>
-            <Input placeholder="बैंक का नाम दर्ज करें" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="बैंक का नाम दर्ज करें" 
+              value={formData.name}
+              onChange={(e) => setFormData({...formData, name: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">कुल जमा (₹ करोड़)</Label>
-            <Input placeholder="0.00" type="number" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="0.00" 
+              type="number" 
+              value={formData.deposits}
+              onChange={(e) => setFormData({...formData, deposits: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">कुल ऋण (₹ करोड़)</Label>
-            <Input placeholder="0.00" type="number" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="0.00" 
+              type="number" 
+              value={formData.loans}
+              onChange={(e) => setFormData({...formData, loans: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">NPA राशि (₹ करोड़)</Label>
-            <Input placeholder="0.00" type="number" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="0.00" 
+              type="number" 
+              value={formData.npaAmount}
+              onChange={(e) => setFormData({...formData, npaAmount: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
           <div className="space-y-3">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">शाखाओं की संख्या</Label>
-            <Input placeholder="0" type="number" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="0" 
+              type="number" 
+              value={formData.branches}
+              onChange={(e) => setFormData({...formData, branches: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
           <div className="space-y-3 lg:col-span-1">
             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">मुख्यालय (Headquarters)</Label>
-            <Input placeholder="शहर का नाम" className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" />
+            <Input 
+              placeholder="शहर का नाम" 
+              value={formData.headquarters}
+              onChange={(e) => setFormData({...formData, headquarters: e.target.value})}
+              className="bg-black/40 border-white/10 h-14 rounded-2xl focus:ring-primary/50 transition-all" 
+            />
           </div>
 
           <div className="lg:col-span-3 flex flex-col sm:flex-row justify-between items-center gap-6 pt-6 border-t border-white/5 mt-4">
