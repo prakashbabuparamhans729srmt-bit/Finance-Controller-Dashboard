@@ -34,10 +34,11 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
+    // Simulated A to Z Esh Boot Sequence
     const timers = [
-      setTimeout(() => setBootPhase(1), 600),
-      setTimeout(() => setBootPhase(2), 1400),
-      setTimeout(() => setBootPhase(3), 2200),
+      setTimeout(() => setBootPhase(1), 800),
+      setTimeout(() => setBootPhase(2), 1600),
+      setTimeout(() => setBootPhase(3), 2400),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -53,6 +54,7 @@ export default function Home() {
     }
   }, [isMounted, isUserLoading, user, router, toast, bootPhase]);
 
+  // Loading Screen for A to Z Esh Protocol
   if (!isMounted || isUserLoading || bootPhase < 3) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8">
@@ -67,7 +69,7 @@ export default function Home() {
             <h2 className="text-[#07F1D6] font-black uppercase tracking-[1em] text-lg glow-text">
               A TO Z ESH PROTOCOL
             </h2>
-            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-6 py-2 bg-white/5 rounded-full border border-white/10">
+            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-6 py-2 bg-white/5 rounded-full border border-white/10 min-w-[300px] justify-center">
               <Cpu className="h-4 w-4 animate-pulse" />
               {bootPhase === 0 && "Initializing Core Systems..."}
               {bootPhase === 1 && "Syncing Encryption Keys..."}
