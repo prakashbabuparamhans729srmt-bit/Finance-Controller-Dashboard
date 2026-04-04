@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -24,33 +23,30 @@ import { BranchPerformance } from '@/components/dashboard/branch-performance';
 import { Toaster } from '@/components/ui/toaster';
 import { Loader2, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
 
 export default function Home() {
   const router = useRouter();
   const { toast } = useToast();
-  const [isAuthChecking, setIsAuthChecking] = useState(true);
+  const { user, isUserLoading } = useUser();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    // A to Z Esh Flow: Auth Check for MVP
-    const hasVisited = typeof window !== 'undefined' ? localStorage.getItem('vitt_visited') : null;
-    if (!hasVisited) {
-      router.push('/login');
-    } else {
-      const timer = setTimeout(() => {
-        setIsAuthChecking(false);
-        const isGuest = localStorage.getItem('vitt_guest') === 'true';
-        toast({
-          title: isGuest ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
-          description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब ऑनलाइन है।",
-        });
-      }, 1200);
-      return () => clearTimeout(timer);
-    }
-  }, [router, toast]);
+  }, []);
 
-  if (!isMounted || isAuthChecking) {
+  useEffect(() => {
+    if (isMounted && !isUserLoading && !user) {
+      router.push('/login');
+    } else if (isMounted && !isUserLoading && user) {
+      toast({
+        title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+        description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब ऑनलाइन है।",
+      });
+    }
+  }, [isMounted, isUserLoading, user, router, toast]);
+
+  if (!isMounted || isUserLoading) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-6">
         <div className="relative">
@@ -75,7 +71,6 @@ export default function Home() {
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar relative">
-        {/* Futuristic Background Glows */}
         <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-[#07F1D6]/5 rounded-full blur-[180px] pointer-events-none -z-10 animate-pulse-slow" />
         <div className="fixed bottom-0 left-64 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px] pointer-events-none -z-10" />
 
