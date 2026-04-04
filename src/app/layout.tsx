@@ -1,8 +1,8 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { LanguageProvider } from '@/context/language-context';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'वित्त नियंत्रक - बैंकिंग डैशबोर्ड',
@@ -25,6 +25,7 @@ export default function RootLayout({
         <FirebaseClientProvider>
           <LanguageProvider>
             {children}
+            <Toaster />
           </LanguageProvider>
         </FirebaseClientProvider>
       </body>

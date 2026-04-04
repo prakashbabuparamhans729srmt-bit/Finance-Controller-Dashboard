@@ -20,8 +20,7 @@ import { DigitalTransactions } from '@/components/dashboard/digital-transactions
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { BranchPerformance } from '@/components/dashboard/branch-performance';
-import { Toaster } from '@/components/ui/toaster';
-import { Loader2, ShieldCheck } from 'lucide-react';
+import { Loader2, ShieldCheck, Cpu } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useUser } from '@/firebase';
 
@@ -30,9 +29,17 @@ export default function Home() {
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
   const [isMounted, setIsMounted] = useState(false);
+  const [bootPhase, setBootPhase] = useState(0);
 
   useEffect(() => {
     setIsMounted(true);
+    // Simulation of system boot sequence
+    const timers = [
+      setTimeout(() => setBootPhase(1), 500),
+      setTimeout(() => setBootPhase(2), 1200),
+      setTimeout(() => setBootPhase(3), 2000),
+    ];
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   useEffect(() => {
@@ -40,26 +47,36 @@ export default function Home() {
       router.push('/login');
     } else if (isMounted && !isUserLoading && user) {
       toast({
-        title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+        title: user.isAnonymous ? "A to Z Esh: स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
         description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब ऑनलाइन है।",
       });
     }
   }, [isMounted, isUserLoading, user, router, toast]);
 
-  if (!isMounted || isUserLoading) {
+  if (!isMounted || isUserLoading || bootPhase < 3) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-6">
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8">
         <div className="relative">
-          <div className="absolute inset-0 blur-[60px] bg-[#07F1D6]/40 animate-pulse rounded-full" />
-          <Loader2 className="h-16 w-16 text-[#07F1D6] animate-spin relative z-10" />
+          <div className="absolute inset-0 blur-[80px] bg-[#07F1D6]/30 animate-pulse rounded-full" />
+          <div className="relative z-10 p-8 rounded-full border border-[#07F1D6]/20 bg-black/40 backdrop-blur-3xl shadow-[0_0_50px_rgba(7,241,214,0.1)]">
+            <Loader2 className="h-16 w-16 text-[#07F1D6] animate-spin" />
+          </div>
         </div>
-        <div className="text-center space-y-3 animate-in fade-in zoom-in duration-1000">
-          <h2 className="text-[#07F1D6] font-black uppercase tracking-[0.6em] text-sm glow-text">
-            सिस्टम प्रमाणित किया जा रहा है
-          </h2>
-          <div className="flex items-center justify-center gap-2 text-muted-foreground text-[10px] uppercase tracking-widest font-bold opacity-60">
+        <div className="text-center space-y-4 animate-in fade-in zoom-in duration-1000">
+          <div className="flex flex-col items-center gap-2">
+            <h2 className="text-[#07F1D6] font-black uppercase tracking-[0.8em] text-sm glow-text">
+              A TO Z ESH PROTOCOL
+            </h2>
+            <div className="flex items-center gap-2 text-primary/60 text-[10px] uppercase font-bold tracking-widest">
+              <Cpu className="h-3 w-3 animate-pulse" />
+              {bootPhase === 0 && "Initializing Core..."}
+              {bootPhase === 1 && "Syncing Firestore..."}
+              {bootPhase === 2 && "Activating Vitt Sahayak AI..."}
+            </div>
+          </div>
+          <div className="flex items-center justify-center gap-2 text-muted-foreground/40 text-[9px] uppercase tracking-[0.4em] font-black">
             <ShieldCheck className="h-3 w-3" />
-            A to Z Esh Protocol v5.2 • SECURE BOOT
+            SECURE BOOT v5.2 • ENCRYPTED
           </div>
         </div>
       </div>
@@ -132,7 +149,6 @@ export default function Home() {
       </main>
       
       <AiChatbot />
-      <Toaster />
     </div>
   );
 }
