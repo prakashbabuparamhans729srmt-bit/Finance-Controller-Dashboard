@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight, User } from 'lucide-react';
+import { Home, Landmark, FileText, Landmark as RbiIcon, CreditCard, PiggyBank, BarChart3, Settings, LogOut, ChevronRight, User, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -84,8 +84,9 @@ export function DashboardSidebar() {
       </div>
 
       <nav className="flex-1 px-4 space-y-2 mt-4 custom-scrollbar overflow-y-auto">
-        <div className="px-4 mb-4">
+        <div className="px-4 mb-4 flex items-center justify-between">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-50">मुख्य मेनू</p>
+          <ShieldCheck className="h-3 w-3 text-primary/30" />
         </div>
         {navItems.map((item) => (
           <Button
@@ -100,7 +101,7 @@ export function DashboardSidebar() {
             )}
           >
             <div className="flex items-center gap-4">
-              <item.icon className={cn("w-5 h-5 transition-all duration-500", activeId === item.id && "scale-110 drop-shadow-[0_0_8px_rgba(7,241,214,0.6)]")} />
+              <item.icon className={cn("w-5 h-5 transition-all duration-500", activeId === item.id && "scale-110 drop-shadow-[0_0_8px_rgba(7, 241, 214, 0.6)]")} />
               <span className="tracking-tight">{item.label}</span>
             </div>
             {activeId === item.id && <ChevronRight className="w-4 h-4 animate-in slide-in-from-left-2" />}
@@ -111,12 +112,13 @@ export function DashboardSidebar() {
       <div className="p-6 border-t border-white/5 space-y-4">
         <div 
           onClick={() => toast({ title: "प्रोफ़ाइल", description: "एडमिन यूज़र प्रोफ़ाइल सेटिंग्स सक्रिय।" })}
-          className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500 shadow-lg"
+          className="flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/5 text-white group cursor-pointer hover:bg-primary/10 hover:border-primary/20 transition-all duration-500 shadow-lg relative overflow-hidden"
         >
-          <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
+          <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-xl" />
+          <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform relative z-10">
             <User className="h-5 w-5 text-primary" />
           </div>
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 relative z-10">
             <p className="text-sm font-black truncate group-hover:text-primary transition-colors">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin')}</p>
             <p className="text-[9px] font-bold opacity-50 uppercase tracking-widest">मुख्य नियंत्रक</p>
           </div>

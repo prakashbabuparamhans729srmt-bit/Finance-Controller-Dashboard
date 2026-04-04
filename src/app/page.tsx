@@ -21,7 +21,7 @@ import { DigitalTransactions } from '@/components/dashboard/digital-transactions
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { BranchPerformance } from '@/components/dashboard/branch-performance';
-import { Loader2, ShieldCheck, Cpu, Zap } from 'lucide-react';
+import { Loader2, ShieldCheck, Cpu, Zap, Lock, Globe } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useUser } from '@/firebase';
 
@@ -38,7 +38,7 @@ export default function Home() {
     }
   }, [isUserLoading, user, router]);
 
-  // A to Z Esh Boot Sequence - only runs if user is authenticated
+  // A to Z Esh Boot Sequence
   useEffect(() => {
     if (user && !isUserLoading) {
       const timers = [
@@ -48,7 +48,7 @@ export default function Home() {
       ];
       
       const welcomeTimer = setTimeout(() => {
-        if (bootPhase === 0) { // Only toast once when boot finishes
+        if (bootPhase < 3) {
            toast({
             title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
             description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
@@ -61,24 +61,33 @@ export default function Home() {
         clearTimeout(welcomeTimer);
       };
     }
-  }, [user, isUserLoading, toast, bootPhase]);
+  }, [user, isUserLoading, toast]);
 
-  // Loading Screen for A to Z Esh Protocol / Auth Check
+  // Loading Screen for A to Z Esh Protocol
   if (isUserLoading || (user && bootPhase < 3)) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8">
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8 relative overflow-hidden">
+        {/* Background Scanline Effect */}
+        <div className="absolute inset-0 pointer-events-none opacity-10">
+          <div className="w-full h-[1px] bg-[#07F1D6] animate-scan shadow-[0_0_10px_#07F1D6]" />
+        </div>
+        
         <div className="relative">
           <div className="absolute inset-0 blur-[80px] bg-[#07F1D6]/30 animate-pulse rounded-full" />
           <div className="relative z-10 p-10 rounded-full border border-[#07F1D6]/20 bg-black/40 backdrop-blur-3xl shadow-[0_0_50px_rgba(7,241,214,0.1)]">
-            <Loader2 className="h-20 w-20 text-[#07F1D6] animate-spin" />
+            <div className="relative flex items-center justify-center">
+              <Loader2 className="h-24 w-24 text-[#07F1D6] animate-spin" />
+              <ShieldCheck className="absolute h-8 w-8 text-[#07F1D6] animate-pulse-glow" />
+            </div>
           </div>
         </div>
-        <div className="text-center space-y-6 animate-in fade-in zoom-in duration-1000">
+        
+        <div className="text-center space-y-6 animate-in fade-in zoom-in duration-1000 z-10">
           <div className="flex flex-col items-center gap-3">
             <h2 className="text-[#07F1D6] font-black uppercase tracking-[1em] text-lg glow-text">
               A TO Z ESH PROTOCOL
             </h2>
-            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-6 py-2 bg-white/5 rounded-full border border-white/10 min-w-[300px] justify-center">
+            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-8 py-3 bg-white/5 rounded-full border border-white/10 min-w-[350px] justify-center backdrop-blur-md">
               <Cpu className="h-4 w-4 animate-pulse" />
               {!user && "Authenticating Admin..."}
               {user && bootPhase === 0 && "Initializing Core Systems..."}
@@ -86,16 +95,26 @@ export default function Home() {
               {user && bootPhase === 2 && "Activating AI Core: Vitt Sahayak..."}
             </div>
           </div>
-          <div className="flex items-center justify-center gap-2 text-muted-foreground/30 text-[10px] uppercase tracking-[0.5em] font-black">
-            <ShieldCheck className="h-3 w-3" />
-            SECURE BOOT v5.8 • QUANTUM ENCRYPTED
+          
+          <div className="grid grid-cols-3 gap-8 px-4 opacity-40">
+            <div className="flex flex-col items-center gap-2">
+              <Lock className="h-4 w-4 text-primary" />
+              <span className="text-[8px] font-black tracking-widest uppercase">Encryption: AES-512</span>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <Globe className="h-4 w-4 text-primary" />
+              <span className="text-[8px] font-black tracking-widest uppercase">Node: Bharat-Central</span>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <Zap className="h-4 w-4 text-primary" />
+              <span className="text-[8px] font-black tracking-widest uppercase">System: Optimal</span>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  // Final check: if no user after loading, wait for redirect
   if (!user) return null;
 
   return (

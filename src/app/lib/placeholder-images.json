@@ -12,6 +12,12 @@
       "description": "Digital financial data interface preview",
       "imageUrl": "https://picsum.photos/seed/dash1/800/400",
       "imageHint": "financial dashboard"
+    },
+    {
+      "id": "ai-assistant",
+      "description": "AI digital assistant interface",
+      "imageUrl": "https://picsum.photos/seed/ai1/400/400",
+      "imageHint": "ai robot"
     }
   ]
 }
