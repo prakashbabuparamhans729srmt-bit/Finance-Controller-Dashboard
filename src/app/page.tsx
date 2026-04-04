@@ -29,8 +29,10 @@ export default function Home() {
   const router = useRouter();
   const { toast } = useToast();
   const [isAuthChecking, setIsAuthChecking] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     // A to Z Flow: Auth Check
     const hasVisited = typeof window !== 'undefined' ? localStorage.getItem('vitt_visited') : null;
     if (!hasVisited) {
@@ -48,7 +50,7 @@ export default function Home() {
     }
   }, [router, toast]);
 
-  if (isAuthChecking) {
+  if (!isMounted || isAuthChecking) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-6">
         <div className="relative">
