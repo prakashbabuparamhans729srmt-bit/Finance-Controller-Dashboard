@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Home, Landmark, CreditCard, PiggyBank, BarChart3, FileText, Settings, Calendar, User, Search, Filter, Mic, MicOff, Loader2, Languages } from 'lucide-react';
@@ -10,6 +9,7 @@ import { useLanguage, LanguageCode } from '@/context/language-context';
 import { useTranslation } from '@/hooks/use-translation';
 import { SettingsDialog } from './settings-dialog';
 import { BANK_DETAILS, DASHBOARD_METRICS } from '@/app/lib/mock-data';
+import { useUser } from '@/firebase';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,21 +27,11 @@ const languagesList: { code: LanguageCode; label: string }[] = [
   { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' },
   { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
   { code: 'ml', label: 'മലയാളം (Malayalam)' },
-  { code: 'as', label: 'অসমীয়া (Assamese)' },
-  { code: 'or', label: 'ଓଡ଼ିଆ (Odia)' },
-  { code: 'ne', label: 'नेपाली (Nepali)' },
-  { code: 'ko', label: 'कोंकणी (Konkani)' },
-  { code: 'mn', label: 'মৈতৈলোন্ (Manipuri)' },
-  { code: 'br', label: 'बड़ो (Bodo)' },
-  { code: 'do', label: 'डोगरी (Dogri)' },
-  { code: 'sd', label: 'सिन्धी (Sindhi)' },
-  { code: 'sat', label: 'সংताली (Santhali)' },
-  { code: 'mai', label: 'मैथिली (Maithili)' },
-  { code: 'sa', label: 'संस्कृतम् (Sanskrit)' },
 ];
 
 export function TopNav() {
   const { toast } = useToast();
+  const { user } = useUser();
   const [activeId, setActiveId] = useState('home');
   const [currentTime, setCurrentTime] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,8 +48,6 @@ export function TopNav() {
     { id: 'loans', icon: CreditCard, label: t('loans') },
     { id: 'deposits', icon: PiggyBank, label: t('deposits') },
     { id: 'npa', icon: BarChart3, label: t('npa') },
-    { id: 'reports', icon: FileText, label: t('reports') },
-    { id: 'settings', icon: Settings, label: t('settings') },
   ];
 
   useEffect(() => {
@@ -85,22 +73,15 @@ export function TopNav() {
     setTimeout(() => {
       setIsCrawling(false);
       const bankResult = BANK_DETAILS.find(b => b.name.toLowerCase().includes(searchQuery.toLowerCase()));
-      const metricResult = DASHBOARD_METRICS.find(m => m.title.toLowerCase().includes(searchQuery.toLowerCase()));
-
       if (bankResult) {
         toast({
-          title: "खोज परिणाम (Bank found)",
-          description: `${bankResult.name} का डेटा मिल गया है। NPA दर: ${bankResult.npaRate}%`,
-        });
-      } else if (metricResult) {
-        toast({
-          title: "खोज परिणाम (Metric found)",
-          description: `${metricResult.title} का मूल्य: ${metricResult.value}`,
+          title: "खोज परिणाम सफल",
+          description: `${bankResult.name} का डेटा मिल गया है।`,
         });
       } else {
         toast({
           title: "खोज सक्रिय",
-          description: `"${searchQuery}" के लिए सिस्टम के सभी कोनों को स्कैन किया गया। कोई सटीक परिणाम नहीं मिला।`,
+          description: `"${searchQuery}" के लिए कोई सटीक परिणाम नहीं मिला।`,
         });
       }
     }, 1500);
@@ -109,10 +90,7 @@ export function TopNav() {
   const toggleVoiceSearch = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      toast({
-        title: "क्षमा करें",
-        description: "आपका ब्राउज़र वॉयस इनपुट का समर्थन नहीं करता है।",
-      });
+      toast({ title: "क्षमा करें", description: "आपका ब्राउज़र वॉयस इनपुट का समर्थन नहीं करता है।" });
       return;
     }
 
@@ -123,138 +101,103 @@ export function TopNav() {
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'hi-IN';
-    recognition.onstart = () => {
-      setIsListening(true);
-      toast({ title: "वॉयस सर्च सक्रिय", description: "कृपया बोलें..." });
-    };
+    recognition.onstart = () => setIsListening(true);
     recognition.onend = () => setIsListening(false);
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
       setSearchQuery(transcript);
-      toast({
-        title: "वॉयस इनपुट प्राप्त",
-        description: `खोजें: ${transcript}`,
-      });
-      setTimeout(() => handleSearch(), 500);
+      handleSearch();
     };
     recognition.start();
   };
 
-  const handleLanguageChange = (code: LanguageCode, label: string) => {
-    setLanguage(code);
-    toast({
-      title: "भाषा बदली गई",
-      description: `अब ऐप ${label} में प्रदर्शित हो रहा है।`,
-    });
-  };
-
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-[#161C21]/40 p-6 rounded-3xl border border-white/5 backdrop-blur-2xl shadow-2xl relative overflow-hidden group">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#07F1D6]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+    <div className="space-y-8">
+      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 bg-[#161C21]/60 p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-3xl shadow-2xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#07F1D6]/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 animate-pulse" />
         
-        <div className="space-y-2 relative z-10">
-          <h1 className="text-3xl font-black text-[#07F1D6] flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95" style={{ textShadow: '0 0 15px rgba(7, 241, 214, 0.4)' }} onClick={() => handleNavClick('home', t('home'))}>
-            <span className="bg-[#07F1D6]/10 p-2 rounded-xl border border-[#07F1D6]/20 mr-1 shadow-[0_0_15px_rgba(7,241,214,0.2)]">💰</span>
+        <div className="space-y-3 relative z-10">
+          <h1 className="text-4xl font-black text-[#07F1D6] flex items-center gap-3 cursor-pointer transition-all hover:scale-105" style={{ textShadow: '0 0 20px rgba(7, 241, 214, 0.5)' }}>
+            <span className="bg-[#07F1D6]/10 p-3 rounded-2xl border border-[#07F1D6]/20 shadow-xl">🏦</span>
             {t('appTitle')}
           </h1>
-          <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground bg-black/40 px-4 py-2 rounded-full border border-white/10 w-fit uppercase tracking-widest cursor-pointer hover:bg-white/5 transition-colors">
-            <Calendar className="h-3 w-3 text-[#07F1D6] animate-pulse" />
-            <span>{currentTime || '15 मार्च 2026, सोमवार'}</span>
-            <span className="h-1 w-1 rounded-full bg-white/20 mx-1" />
-            <User className="h-3 w-3 text-[#07F1D6]" />
-            <span className="hover:text-[#07F1D6] transition-colors">{t('admin')} यूजर</span>
+          <div className="flex items-center gap-4 text-[11px] font-black text-muted-foreground bg-black/40 px-5 py-2.5 rounded-full border border-white/10 w-fit uppercase tracking-[0.2em] shadow-lg">
+            <Calendar className="h-4 w-4 text-[#07F1D6] animate-pulse" />
+            <span>{currentTime}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+            <User className="h-4 w-4 text-[#07F1D6]" />
+            <span className="text-primary-foreground/80">{user?.displayName || (user?.isAnonymous ? 'Guest Admin' : 'Admin User')}</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 relative z-10">
+        <div className="flex flex-wrap items-center gap-3 relative z-10">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="rounded-xl h-10 gap-2 border-white/10 bg-black/20 text-white hover:bg-[#07F1D6]/10 hover:text-[#07F1D6] transition-all group/lang">
-                <Languages className="h-4 w-4 transition-transform group-hover/lang:rotate-12" />
-                <span className="hidden lg:inline">{t('language')}</span>
+              <Button variant="outline" className="rounded-2xl h-12 gap-3 border-white/10 bg-black/20 text-white hover:bg-[#07F1D6]/20 hover:text-[#07F1D6] transition-all px-5">
+                <Languages className="h-5 w-5" />
+                <span className="hidden md:inline font-bold">{t('language')}</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-[#14181B]/95 backdrop-blur-xl border-white/10 max-h-[350px] overflow-y-auto custom-scrollbar w-64 text-white rounded-2xl shadow-2xl">
-              <div className="p-2 pb-1 text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-50 px-4">भारतीय भाषाएं (Indian Languages)</div>
+            <DropdownMenuContent className="bg-[#14181B]/95 backdrop-blur-2xl border-white/10 rounded-2xl w-56 text-white shadow-2xl">
               {languagesList.map((lang) => (
-                <DropdownMenuItem 
-                  key={lang.code} 
-                  onClick={() => handleLanguageChange(lang.code, lang.label)}
-                  className="hover:bg-[#07F1D6]/20 cursor-pointer focus:bg-[#07F1D6]/20 focus:text-white rounded-lg mx-1 py-3 px-4 font-bold"
-                >
+                <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)} className="hover:bg-[#07F1D6]/20 rounded-xl mx-1 my-1 py-3 px-4 font-bold cursor-pointer">
                   {lang.label}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <nav className="flex flex-wrap items-center gap-1">
+          <nav className="flex flex-wrap items-center gap-2">
             {navItems.map((item) => (
               <Button
                 key={item.id}
                 variant={activeId === item.id ? 'default' : 'ghost'}
                 onClick={() => handleNavClick(item.id, item.label)}
-                className={`rounded-xl h-10 px-4 gap-2 transition-all duration-300 font-bold ${
+                className={`rounded-2xl h-12 px-6 gap-3 transition-all font-black uppercase text-[10px] tracking-widest ${
                   activeId === item.id 
-                  ? "bg-[#07F1D6] text-[#070707] shadow-[0_0_20_rgba(7,241,214,0.4)] scale-105" 
-                  : "text-white/60 hover:bg-white/5 hover:text-[#07F1D6]"
+                  ? "bg-[#07F1D6] text-[#070707] shadow-[0_0_30px_rgba(7,241,214,0.4)]" 
+                  : "text-white/60 hover:bg-white/10 hover:text-[#07F1D6]"
                 }`}
               >
-                <item.icon className={`h-4 w-4 ${activeId === item.id ? 'animate-bounce' : ''}`} />
+                <item.icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{item.label}</span>
               </Button>
             ))}
+            <Button variant="ghost" size="icon" onClick={() => setIsSettingsOpen(true)} className="rounded-2xl h-12 w-12 text-white/60 hover:bg-white/10 hover:text-primary">
+              <Settings className="h-6 w-6" />
+            </Button>
           </nav>
         </div>
       </header>
 
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1 group">
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 z-10">
-            {isCrawling ? (
-              <Loader2 className="h-5 w-5 text-[#07F1D6] animate-spin" />
-            ) : (
-              <Search 
-                className="h-5 w-5 text-muted-foreground group-focus-within:text-[#07F1D6] transition-colors cursor-pointer" 
-                onClick={handleSearch}
-              />
-            )}
+          <div className="absolute left-5 top-1/2 -translate-y-1/2 z-10">
+            {isCrawling ? <Loader2 className="h-6 w-6 text-[#07F1D6] animate-spin" /> : <Search className="h-6 w-6 text-muted-foreground group-focus-within:text-[#07F1D6] transition-colors" />}
           </div>
           <Input 
-            placeholder={isCrawling ? "सिस्टम के सभी कोनों को स्कैन किया जा रहा है..." : t('searchPlaceholder')} 
+            placeholder={isCrawling ? "सिस्टम स्कैन किया जा रहा है..." : t('searchPlaceholder')} 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-12 pr-12 h-14 bg-[#161C21]/30 border-white/10 shadow-2xl rounded-2xl focus-visible:ring-[#07F1D6]/50 placeholder:text-muted-foreground/40 transition-all text-base font-medium text-white backdrop-blur-sm"
+            className="pl-14 pr-24 h-16 bg-[#161C21]/40 border-white/10 shadow-2xl rounded-3xl focus-visible:ring-[#07F1D6]/50 transition-all text-lg font-bold backdrop-blur-md"
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           />
-          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
             <Button 
-              variant="ghost" 
-              size="icon" 
-              onClick={toggleVoiceSearch}
-              className={`rounded-xl h-10 w-10 transition-all ${isListening ? 'text-red-500 bg-red-500/10 animate-pulse' : 'text-muted-foreground hover:text-[#07F1D6]'}`}
-              title="Voice Search"
+              variant="ghost" size="icon" onClick={toggleVoiceSearch}
+              className={`rounded-2xl h-11 w-11 transition-all ${isListening ? 'text-red-500 bg-red-500/10 animate-pulse' : 'text-muted-foreground hover:text-[#07F1D6]'}`}
             >
               {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
             </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={handleSearch}
-              className="text-[#07F1D6] hover:bg-[#07F1D6]/10 rounded-xl h-10 w-10"
-            >
-              <Search className="h-5 w-5" />
-            </Button>
+            <Button onClick={handleSearch} className="bg-[#07F1D6] text-[#070707] hover:bg-[#07F1D6]/80 rounded-2xl h-11 px-4 font-black">SEARCH</Button>
           </div>
         </div>
         <Button 
-          variant="outline" 
-          onClick={() => toast({ title: "फ़िल्टर सक्रिय", description: "सभी बैंकों के लिए उन्नत फ़िल्टर विकल्प लोड हो रहे हैं।" })}
-          className="h-14 rounded-2xl gap-3 border-white/10 bg-[#161C21]/30 text-white hover:bg-[#07F1D6]/10 hover:text-[#07F1D6] px-6 transition-all font-bold group shadow-2xl backdrop-blur-sm"
+          variant="outline" onClick={() => toast({ title: "फ़िल्टर सक्रिय" })}
+          className="h-16 rounded-3xl gap-4 border-white/10 bg-[#161C21]/40 text-white hover:bg-[#07F1D6]/10 px-8 transition-all font-black shadow-2xl backdrop-blur-md"
         >
-          <Filter className="h-5 w-5 group-hover:rotate-180 transition-transform duration-500" />
-          <span>{t('filterLabel')}</span>
+          <Filter className="h-6 w-6" />
+          <span>ADVANCED FILTERS</span>
         </Button>
       </div>
 

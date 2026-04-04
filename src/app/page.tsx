@@ -20,7 +20,7 @@ import { DigitalTransactions } from '@/components/dashboard/digital-transactions
 import { FraudVillageTracker } from '@/components/dashboard/fraud-village-tracker';
 import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { BranchPerformance } from '@/components/dashboard/branch-performance';
-import { Loader2, ShieldCheck, Cpu } from 'lucide-react';
+import { Loader2, ShieldCheck, Cpu, Zap } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useUser } from '@/firebase';
 
@@ -33,11 +33,11 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
-    // Simulation of system boot sequence
+    // Simulation of A to Z Esh system boot sequence
     const timers = [
-      setTimeout(() => setBootPhase(1), 500),
-      setTimeout(() => setBootPhase(2), 1200),
-      setTimeout(() => setBootPhase(3), 2000),
+      setTimeout(() => setBootPhase(1), 600),
+      setTimeout(() => setBootPhase(2), 1400),
+      setTimeout(() => setBootPhase(3), 2200),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -45,38 +45,38 @@ export default function Home() {
   useEffect(() => {
     if (isMounted && !isUserLoading && !user) {
       router.push('/login');
-    } else if (isMounted && !isUserLoading && user) {
+    } else if (isMounted && !isUserLoading && user && bootPhase === 3) {
       toast({
-        title: user.isAnonymous ? "A to Z Esh: स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
-        description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब ऑनलाइन है।",
+        title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+        description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
       });
     }
-  }, [isMounted, isUserLoading, user, router, toast]);
+  }, [isMounted, isUserLoading, user, router, toast, bootPhase]);
 
   if (!isMounted || isUserLoading || bootPhase < 3) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8">
         <div className="relative">
           <div className="absolute inset-0 blur-[80px] bg-[#07F1D6]/30 animate-pulse rounded-full" />
-          <div className="relative z-10 p-8 rounded-full border border-[#07F1D6]/20 bg-black/40 backdrop-blur-3xl shadow-[0_0_50px_rgba(7,241,214,0.1)]">
-            <Loader2 className="h-16 w-16 text-[#07F1D6] animate-spin" />
+          <div className="relative z-10 p-10 rounded-full border border-[#07F1D6]/20 bg-black/40 backdrop-blur-3xl shadow-[0_0_50px_rgba(7,241,214,0.1)]">
+            <Loader2 className="h-20 w-20 text-[#07F1D6] animate-spin" />
           </div>
         </div>
-        <div className="text-center space-y-4 animate-in fade-in zoom-in duration-1000">
-          <div className="flex flex-col items-center gap-2">
-            <h2 className="text-[#07F1D6] font-black uppercase tracking-[0.8em] text-sm glow-text">
+        <div className="text-center space-y-6 animate-in fade-in zoom-in duration-1000">
+          <div className="flex flex-col items-center gap-3">
+            <h2 className="text-[#07F1D6] font-black uppercase tracking-[1em] text-lg glow-text">
               A TO Z ESH PROTOCOL
             </h2>
-            <div className="flex items-center gap-2 text-primary/60 text-[10px] uppercase font-bold tracking-widest">
-              <Cpu className="h-3 w-3 animate-pulse" />
-              {bootPhase === 0 && "Initializing Core..."}
-              {bootPhase === 1 && "Syncing Firestore..."}
-              {bootPhase === 2 && "Activating Vitt Sahayak AI..."}
+            <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-6 py-2 bg-white/5 rounded-full border border-white/10">
+              <Cpu className="h-4 w-4 animate-pulse" />
+              {bootPhase === 0 && "Initializing Core Systems..."}
+              {bootPhase === 1 && "Syncing Encryption Keys..."}
+              {bootPhase === 2 && "Activating AI Core: Vitt Sahayak..."}
             </div>
           </div>
-          <div className="flex items-center justify-center gap-2 text-muted-foreground/40 text-[9px] uppercase tracking-[0.4em] font-black">
+          <div className="flex items-center justify-center gap-2 text-muted-foreground/30 text-[10px] uppercase tracking-[0.5em] font-black">
             <ShieldCheck className="h-3 w-3" />
-            SECURE BOOT v5.2 • ENCRYPTED
+            SECURE BOOT v5.8 • QUANTUM ENCRYPTED
           </div>
         </div>
       </div>
@@ -87,13 +87,13 @@ export default function Home() {
     <div className="flex min-h-screen bg-[#070707] text-white selection:bg-[#07F1D6]/30 overflow-hidden">
       <DashboardSidebar />
       
-      <main className="flex-1 p-4 md:p-8 space-y-10 overflow-y-auto max-h-screen custom-scrollbar relative">
-        <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-[#07F1D6]/5 rounded-full blur-[180px] pointer-events-none -z-10 animate-pulse-slow" />
-        <div className="fixed bottom-0 left-64 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px] pointer-events-none -z-10" />
+      <main className="flex-1 p-4 md:p-8 space-y-12 overflow-y-auto max-h-screen custom-scrollbar relative">
+        <div className="fixed top-0 right-0 w-[1000px] h-[1000px] bg-[#07F1D6]/5 rounded-full blur-[200px] pointer-events-none -z-10 animate-pulse-slow" />
+        <div className="fixed bottom-0 left-64 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[180px] pointer-events-none -z-10" />
 
         <TopNav />
         
-        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+        <div className="space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
           <GrowthMetrics />
           <RBIStats />
           <MetricCards />
@@ -121,29 +121,33 @@ export default function Home() {
 
           <NPATrendChart />
 
-          <div className="rounded-3xl border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
+          <div className="rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl bg-[#14181B]/40 backdrop-blur-xl">
             <BankTable />
           </div>
 
           <BranchPerformance />
           <DataEntryForm />
-          <QuickActions />
+          
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-[#07F1D6]/20 to-primary/20 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+            <QuickActions />
+          </div>
         </div>
 
-        <footer className="pt-20 pb-10 border-t border-white/5 text-center">
-          <div className="inline-block px-8 py-3 bg-white/5 rounded-full border border-white/10 mb-6 group hover:border-[#07F1D6]/30 transition-all cursor-default">
-            <p className="text-muted-foreground text-[11px] font-black tracking-[0.4em] uppercase opacity-70 group-hover:text-[#07F1D6] transition-colors">
+        <footer className="pt-24 pb-12 border-t border-white/5 text-center">
+          <div className="inline-block px-10 py-4 bg-white/5 rounded-full border border-white/10 mb-8 group hover:border-[#07F1D6]/30 transition-all cursor-default">
+            <p className="text-muted-foreground text-[12px] font-black tracking-[0.5em] uppercase opacity-70 group-hover:text-[#07F1D6] transition-colors">
               © 2026 वित्त नियंत्रक - A TO Z ESH ADVANCED MONITORING
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-[9px] font-black text-primary/40 uppercase tracking-[0.2em]">
-            <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> CORE STATUS: OPTIMAL</span>
+          <div className="flex flex-wrap items-center justify-center gap-10 text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">
+            <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> SYSTEM: OPTIMAL</span>
             <span className="h-1 w-1 rounded-full bg-white/10" />
-            <span className="flex items-center gap-2">ENCRYPTION: QUANTUM-READY AES-512</span>
+            <span className="flex items-center gap-2">ENCRYPTION: AES-512 ACTIVE</span>
             <span className="h-1 w-1 rounded-full bg-white/10" />
-            <span className="flex items-center gap-2">AI ENGINE: VITT SAHAYAK ACTIVE</span>
+            <span className="flex items-center gap-2"><Zap className="h-3 w-3" /> AI CORE: ONLINE</span>
             <span className="h-1 w-1 rounded-full bg-white/10" />
-            <span className="text-[#07F1D6]">REGION: BHARAT CENTRAL</span>
+            <span className="text-[#07F1D6]">BHARAT CENTRAL v5.8</span>
           </div>
         </footer>
       </main>

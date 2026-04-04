@@ -5,8 +5,8 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'वित्त नियंत्रक - बैंकिंग डैशबोर्ड',
-  description: 'बैंकिंग एवं वित्तीय संस्थानों के लिए उन्नत निगरानी वेब ऐप',
+  title: 'वित्त नियंत्रक - A to Z Esh बैंकिंग डैशबोर्ड',
+  description: 'बैंकिंग एवं वित्तीय संस्थानों के लिए उन्नत निगरानी और एआई विश्लेषण सिस्टम',
 };
 
 export default function RootLayout({
