@@ -33,7 +33,7 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
-    // A to Z Flow: Auth Check
+    // A to Z Flow: Auth Check from Local Storage for MVP
     const hasVisited = typeof window !== 'undefined' ? localStorage.getItem('vitt_visited') : null;
     if (!hasVisited) {
       router.push('/login');
@@ -62,7 +62,7 @@ export default function Home() {
             सिस्टम को प्रमाणित किया जा रहा है
           </h2>
           <p className="text-muted-foreground text-[10px] uppercase tracking-widest font-bold opacity-50">
-            Secure Banking Protocol v4.0 • A to Z Esh Flow
+            Secure Banking Protocol v4.0 • A to Z Esh Flow Active
           </p>
         </div>
       </div>

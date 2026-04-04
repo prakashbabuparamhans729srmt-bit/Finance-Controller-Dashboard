@@ -123,7 +123,10 @@ export function TopNav() {
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'hi-IN';
-    recognition.onstart = () => setIsListening(true);
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast({ title: "वॉयस सर्च सक्रिय", description: "कृपया बोलें..." });
+    };
     recognition.onend = () => setIsListening(false);
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
@@ -194,7 +197,7 @@ export function TopNav() {
                 onClick={() => handleNavClick(item.id, item.label)}
                 className={`rounded-xl h-10 px-4 gap-2 transition-all duration-300 font-bold ${
                   activeId === item.id 
-                  ? "bg-[#07F1D6] text-[#070707] shadow-[0_0_20px_rgba(7,241,214,0.4)] scale-105" 
+                  ? "bg-[#07F1D6] text-[#070707] shadow-[0_0_20_rgba(7,241,214,0.4)] scale-105" 
                   : "text-white/60 hover:bg-white/5 hover:text-[#07F1D6]"
                 }`}
               >
