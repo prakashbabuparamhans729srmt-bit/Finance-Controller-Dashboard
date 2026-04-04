@@ -31,6 +31,7 @@ export default function Home() {
   const { user, isUserLoading } = useUser();
   const [bootPhase, setBootPhase] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
+  const [isBootStarted, setIsBootStarted] = useState(false);
 
   // Authenticated redirect logic
   useEffect(() => {
@@ -41,7 +42,8 @@ export default function Home() {
 
   // A to Z Esh Boot Sequence & Log Simulation
   useEffect(() => {
-    if (user && !isUserLoading) {
+    if (user && !isUserLoading && !isBootStarted) {
+      setIsBootStarted(true);
       const logSequence = [
         "Initializing A to Z Esh Core...",
         "Establishing Secure Node: Bharat-Central",
@@ -61,28 +63,26 @@ export default function Home() {
         }
       }, 400);
 
-      const timers = [
-        setTimeout(() => setBootPhase(1), 800),
-        setTimeout(() => setBootPhase(2), 1600),
-        setTimeout(() => setBootPhase(3), 2800),
-      ];
+      const t1 = setTimeout(() => setBootPhase(1), 800);
+      const t2 = setTimeout(() => setBootPhase(2), 1600);
+      const t3 = setTimeout(() => setBootPhase(3), 2800);
       
       const welcomeTimer = setTimeout(() => {
-        if (bootPhase < 3) {
-           toast({
-            title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
-            description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
-          });
-        }
+         toast({
+          title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+          description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
+        });
       }, 3000);
 
       return () => {
-        timers.forEach(clearTimeout);
-        clearTimeout(welcomeTimer);
         clearInterval(logInterval);
+        clearTimeout(t1);
+        clearTimeout(t2);
+        clearTimeout(t3);
+        clearTimeout(welcomeTimer);
       };
     }
-  }, [user, isUserLoading, toast, bootPhase]);
+  }, [user, isUserLoading, isBootStarted, toast]);
 
   // Loading Screen for A to Z Esh Protocol
   if (isUserLoading || (user && bootPhase < 3)) {
