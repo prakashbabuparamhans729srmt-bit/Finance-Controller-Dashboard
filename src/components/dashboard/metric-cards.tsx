@@ -1,11 +1,13 @@
 
 "use client"
 
-import { Wallet, Building2, TrendingUp, AlertTriangle, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { Wallet, Building2, TrendingUp, AlertTriangle, ArrowUpRight, ArrowDownRight, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { DASHBOARD_METRICS } from '@/app/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
 
 const icons: Record<string, any> = {
   Wallet,
@@ -17,6 +19,13 @@ const icons: Record<string, any> = {
 export function MetricCards() {
   const { toast } = useToast();
   const { t } = useTranslation();
+  const firestore = useFirestore();
+
+  const metricsQuery = useMemoFirebase(() => {
+    return query(collection(firestore, 'quarterly_financial_summaries'), orderBy('endDate', 'desc'), limit(1));
+  }, [firestore]);
+
+  const { data: latestSummary, isLoading } = useCollection(metricsQuery);
 
   const handleCardClick = (title: string) => {
     toast({
@@ -33,10 +42,44 @@ export function MetricCards() {
     return title;
   };
 
+  // Dynamically update metrics if DB data exists
+  const displayMetrics = latestSummary && latestSummary.length > 0
+    ? [
+        {
+          title: 'कुल जमा वृद्धि (Deposit Growth)',
+          value: `${latestSummary[0].totalDepositsGrowthPercentage}%`,
+          change: '▲ लाइव डेटा',
+          trend: 'up',
+          icon: 'Wallet'
+        },
+        {
+          title: 'नई शाखाएं (New Branches)',
+          value: latestSummary[0].newBranchesCount?.toString(),
+          change: '▲ इस तिमाही',
+          trend: 'up',
+          icon: 'Building2'
+        },
+        {
+          title: 'NPA में कमी (NPA Reduction)',
+          value: `${latestSummary[0].npaReductionPercentage}%`,
+          change: '▼ सुधार',
+          trend: 'up',
+          icon: 'TrendingUp'
+        },
+        {
+          title: 'नए खाते (New Accounts)',
+          value: `${latestSummary[0].newAccountsCount} लाख`,
+          change: '▲ विस्तार',
+          trend: 'up',
+          icon: 'AlertTriangle'
+        }
+      ]
+    : DASHBOARD_METRICS;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {DASHBOARD_METRICS.map((metric) => {
-        const Icon = icons[metric.icon];
+      {displayMetrics.map((metric) => {
+        const Icon = icons[metric.icon] || Wallet;
         const translatedTitle = getTranslatedTitle(metric.title);
         
         return (
@@ -48,7 +91,7 @@ export function MetricCards() {
             <CardContent className="p-7">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-4 bg-primary/10 text-primary rounded-2xl border border-primary/20 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-500">
-                  <Icon className="w-7 h-7" />
+                  {isLoading ? <Loader2 className="h-7 w-7 animate-spin" /> : <Icon className="w-7 h-7" />}
                 </div>
                 <div className={`flex items-center px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${metric.trend === 'up' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>
                   {metric.trend === 'up' ? <ArrowUpRight className="w-3 h-3 mr-1" /> : <ArrowDownRight className="w-3 h-3 mr-1" />}
