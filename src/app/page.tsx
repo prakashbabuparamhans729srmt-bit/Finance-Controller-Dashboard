@@ -123,7 +123,7 @@ export default function Home() {
              <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-20" />
             {logs.map((log, i) => (
               <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
-                <span className="text-[#07F1D6]/20">{">>"}</span>
+                <span className="text-[#07F1D6]/20">{'>>'}</span>
                 <span className="opacity-80">{log}</span>
               </div>
             ))}
