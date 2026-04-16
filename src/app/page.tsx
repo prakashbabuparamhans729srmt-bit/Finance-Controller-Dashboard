@@ -56,7 +56,8 @@ export default function Home() {
       let currentLogIndex = 0;
       const logInterval = setInterval(() => {
         if (currentLogIndex < logSequence.length) {
-          setLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${logSequence[currentLogIndex]}`]);
+          const timestamp = new Date().toLocaleTimeString();
+          setLogs(prev => [...prev, `[${timestamp}] ${logSequence[currentLogIndex]}`]);
           currentLogIndex++;
         } else {
           clearInterval(logInterval);
