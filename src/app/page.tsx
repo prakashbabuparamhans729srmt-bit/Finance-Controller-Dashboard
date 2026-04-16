@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -119,7 +118,8 @@ export default function Home() {
           </div>
 
           {/* Real-time Boot Logs */}
-          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-32 overflow-hidden shadow-2xl">
+          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-32 overflow-hidden shadow-2xl relative">
+             <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-20" />
             {logs.map((log, i) => (
               <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
                 <span className="text-[#07F1D6]/20">{'>>'}</span>
