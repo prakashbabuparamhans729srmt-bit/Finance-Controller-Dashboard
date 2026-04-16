@@ -120,16 +120,16 @@ body {
 
 @keyframes scan-line {
   0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
+  100% { transform: translateY(1000%); }
 }
 
 .animate-scan {
-  animation: scan-line 3s linear infinite;
+  animation: scan-line 4s linear infinite;
 }
 
 @keyframes pulse-glow {
   0%, 100% { opacity: 1; filter: brightness(1); }
-  50% { opacity: 0.8; filter: brightness(1.5); }
+  50% { opacity: 0.6; filter: brightness(1.5); }
 }
 
 .animate-pulse-glow {
