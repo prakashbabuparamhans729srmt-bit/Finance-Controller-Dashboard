@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -66,15 +67,15 @@ export default function Home() {
       }, 350);
 
       const t1 = setTimeout(() => setBootPhase(1), 800);
-      const t2 = setTimeout(() => setBootPhase(2), 1800);
-      const t3 = setTimeout(() => setBootPhase(3), 3200);
+      const t2 = setTimeout(() => setBootPhase(2), 2000);
+      const t3 = setTimeout(() => setBootPhase(3), 3500);
       
       const welcomeTimer = setTimeout(() => {
          toast({
           title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
           description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
         });
-      }, 3500);
+      }, 3800);
 
       return () => {
         clearInterval(logInterval);
@@ -90,7 +91,6 @@ export default function Home() {
   if (isUserLoading || (user && bootPhase < 3)) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-[#070707] gap-8 relative overflow-hidden">
-        {/* Background Scanline Effect */}
         <div className="absolute inset-0 pointer-events-none opacity-10">
           <div className="w-full h-[1px] bg-[#07F1D6] animate-scan shadow-[0_0_10px_#07F1D6]" />
         </div>
@@ -119,7 +119,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Real-time Boot Logs */}
           <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-40 overflow-hidden shadow-2xl relative">
              <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-20" />
             {logs.map((log, i) => (
@@ -162,7 +161,6 @@ export default function Home() {
         <TopNav />
         
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
-          {/* Active Protocol Status Header */}
           <div className="flex items-center justify-between p-6 bg-[#14181B]/40 border border-white/5 rounded-[2rem] backdrop-blur-xl group hover:border-[#07F1D6]/20 transition-all">
             <div className="flex items-center gap-6">
               <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-transform">
