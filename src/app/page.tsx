@@ -135,7 +135,7 @@ export default function Home() {
               <span className="text-[8px] font-black tracking-widest uppercase">Encryption: AES-512</span>
             </div>
             <div className="flex flex-col items-center gap-2">
-               <Globe className="h-4 w-4 text-primary" />
+              <Globe className="h-4 w-4 text-primary" />
               <span className="text-[8px] font-black tracking-widest uppercase">Node: Bharat-Central</span>
             </div>
             <div className="flex flex-col items-center gap-2">
