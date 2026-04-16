@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -45,12 +44,14 @@ export default function Home() {
     if (user && !isUserLoading && !isBootStarted) {
       setIsBootStarted(true);
       const logSequence = [
-        "Initializing A to Z Esh Core...",
-        "Establishing Secure Node: Bharat-Central",
-        "Loading Encryption Keys (AES-512)...",
-        "Syncing with RBI Mainframe...",
-        "Activating AI Core: Vitt Sahayak...",
-        "Protocol A to Z Esh: FULLY ACTIVE"
+        "Initializing A to Z Esh Core Protocol...",
+        "Establishing Secure Quantum Node: Bharat-Central-01",
+        "Loading AES-512 Encryption Layers...",
+        "Authenticating with RBI Secure Mainframe...",
+        "Syncing Multi-State Banking Data...",
+        "Activating AI Neural Core: Vitt Sahayak...",
+        "Deploying Fraud Detection Matrix...",
+        "Protocol A to Z Esh: FULLY ACTIVE & STABLE"
       ];
 
       let currentLogIndex = 0;
@@ -62,18 +63,18 @@ export default function Home() {
         } else {
           clearInterval(logInterval);
         }
-      }, 400);
+      }, 350);
 
       const t1 = setTimeout(() => setBootPhase(1), 800);
-      const t2 = setTimeout(() => setBootPhase(2), 1600);
-      const t3 = setTimeout(() => setBootPhase(3), 2800);
+      const t2 = setTimeout(() => setBootPhase(2), 1800);
+      const t3 = setTimeout(() => setBootPhase(3), 3200);
       
       const welcomeTimer = setTimeout(() => {
          toast({
           title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
           description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
         });
-      }, 3000);
+      }, 3500);
 
       return () => {
         clearInterval(logInterval);
@@ -119,7 +120,7 @@ export default function Home() {
           </div>
 
           {/* Real-time Boot Logs */}
-          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-32 overflow-hidden shadow-2xl relative">
+          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-40 overflow-hidden shadow-2xl relative">
              <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-20" />
             {logs.map((log, i) => (
               <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
