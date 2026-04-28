@@ -3,208 +3,187 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
+     * FINANCE CONTROLLER DASHBOARD SECURITY RULES
+     *
      * CORE PHILOSOPHY:
-     * This ruleset implements an "Admin-Only" security model designed for the "A to Z Esh" 
-     * financial monitoring dashboard. 
+     * This ruleset implements a Role-Based Access Control (RBAC) model. Security is enforced through
+     * global roles rather than document-level ownership. All financial data is intended for system-wide
+     * visibility among authenticated staff, while modification is strictly limited to authorized administrators.
      *
      * DATA STRUCTURE:
-     * Data is organized into top-level entities (Banks, BankGroups, States, etc.) with 
-     * specific relational nesting (e.g., Branches under Banks). 
+     * Data is organized into top-level collections representing financial entities (Banks, Branches, 
+     * RBI Policies, etc.). This flat structure supports high-performance queries and simplifies 
+     * authorization logic.
      *
      * KEY SECURITY DECISIONS:
-     * 1. Authorization Independence: The source of truth for authorization is the 
-     *    '/roles_admin' collection. Any user with a document in this collection 
-     *    is granted full CRUD access to the entire database.
-     * 2. Denormalization for Integrity: While in prototyping mode (flexible schema), 
-     *    we strictly enforce relational links (like 'bankId') to ensure data consistency 
-     *    between path parameters and document content.
-     * 3. Robust State Checks: All update and delete operations require the document 
-     *    to exist (resource != null) and the requester to be an authorized administrator.
+     * 1. RBAC via /roles_admin: Administrative privileges are determined by the existence of a 
+     *    user's UID in the `/roles_admin` collection.
+     * 2. Global Read Access: All authenticated users (including anonymous users, if permitted by auth)
+     *    can read and list all financial data and system summaries.
+     * 3. Admin-Only Writes: All create, update, and delete operations on financial data require 
+     *    the 'Admin' role.
+     * 4. Structural Integrity: Basic checks ensure that internal 'id' fields match the 
+     *    Firestore document path during creation.
      */
 
-    // --- Helper Functions ---
+    // --- Global Helper Functions ---
 
     /** @description Checks if the user is authenticated. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** @description Checks if the authenticated user's UID exists in the admin roles collection. */
+    /** @description Checks if the authenticated user has the Admin role. */
     function isAdmin() {
       return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
 
-    /** @description Combines admin check with existence check for updates and deletes. */
+    /** @description Combined check for admin role and document existence for destructive operations. */
     function isExistingAdmin() {
       return isAdmin() && resource != null;
-    }
-
-    /** @description Validates that a relational ID matches the path or remains immutable. */
-    function matchesPathId(fieldValue, pathId) {
-      return fieldValue == pathId;
-    }
-
-    /** @description Ensures a critical field does not change during an update. */
-    function isImmutable(fieldName) {
-      return request.resource.data[fieldName] == resource.data[fieldName];
     }
 
     // --- Collection Rules ---
 
     /**
-     * @description Authorization source. Existence of a UID here grants admin privileges.
-     * @path /roles_admin/{adminUid}
-     * @allow (get) Any signed-in user checking their own role status.
-     * @deny (write) Any user who is not already an administrator.
-     * @principle Role-Based Access Control (RBAC) via dedicated metadata collection.
+     * @description Admin Role Registry. Controls who has write access to the system.
+     * @path /roles_admin/{userId}
+     * @allow (get) Any signed-in user checking their own or another's role.
+     * @deny (create, update, delete) Non-admin users attempting to grant privileges.
+     * @principle Role-Based Access Control via existence check.
      */
-    match /roles_admin/{adminUid} {
-      allow get: if isSignedIn() && (request.auth.uid == adminUid || isAdmin());
-      allow list: if isAdmin();
-      allow create: if isAdmin();
+    match /roles_admin/{userId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Financial institution categories (e.g., Public/Private).
+     * @path /bankGroups/{bankGroupId}
+     * @allow (list) All authenticated users can view groupings.
+     * @deny (delete) Deletion of a group by a non-admin.
+     * @principle Admin-only management of system-wide metadata.
+     */
+    match /bankGroups/{bankGroupId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == bankGroupId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Manages bank group classifications (e.g., Public vs Private Sector).
-     * @path /bank_groups/{bankGroupId}
-     * @allow (list) Authenticated administrators.
-     * @deny (create) Anonymous users or non-admins.
-     * @principle Admin-restricted access for system-wide configuration data.
-     */
-    match /bank_groups/{bankGroupId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
-      allow update, delete: if isExistingAdmin();
-    }
-
-    /**
-     * @description Core repository for bank financial and operational data.
+     * @description Master records for individual banks.
      * @path /banks/{bankId}
-     * @allow (update) Administrators modifying existing bank records.
-     * @deny (delete) Users without admin documents in /roles_admin.
-     * @principle Centralized entity management for financial institutions.
+     * @allow (get) Authenticated users can view bank details.
+     * @deny (update) Changing bank metrics without admin credentials.
+     * @principle Admin-only writes with open authenticated reads.
      */
     match /banks/{bankId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == bankId;
       allow update, delete: if isExistingAdmin();
-
-      /**
-       * @description Individual branch data nested under parent banks.
-       * @path /banks/{bankId}/branches/{branchId}
-       * @allow (create) Admin setting the internal 'bankId' to match the parent path ID.
-       * @deny (update) Attempting to move a branch to a different bank (bankId change).
-       * @principle Path-to-data consistency and relational integrity.
-       */
-      match /branches/{branchId} {
-        allow get, list: if isAdmin();
-        allow create: if isAdmin() && matchesPathId(request.resource.data.bankId, bankId);
-        allow update: if isExistingAdmin() && isImmutable('bankId');
-        allow delete: if isExistingAdmin();
-      }
-
-      /**
-       * @description Sector-specific loan amounts for a specific bank.
-       * @path /banks/{bankId}/loan_distributions/{distributionId}
-       * @allow (create) Admin defining sector amounts for the specific bank ID.
-       * @principle Nested subcollection security for relationship enforcement.
-       */
-      match /loan_distributions/{distributionId} {
-        allow get, list: if isAdmin();
-        allow create: if isAdmin() && matchesPathId(request.resource.data.bankId, bankId);
-        allow update: if isExistingAdmin() && isImmutable('bankId');
-        allow delete: if isExistingAdmin();
-      }
     }
 
     /**
-     * @description Regional/Geographical state definitions.
-     * @path /states/{stateId}
+     * @description Geographic branch data for banks.
+     * @path /branches/{branchId}
+     * @allow (create) Admin adding a new branch record.
+     * @deny (list) Unauthenticated public access.
+     * @principle Relational consistency via internal bankId storage.
      */
-    match /states/{stateId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /branches/{branchId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == branchId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description RBI Policy rates (Repo, CRR, etc.) for systemic analysis.
-     * @path /rbi_policy_rates/{policyRateId}
+     * @description RBI policy rates (Repo, CRR, etc.).
+     * @path /rbiPolicyRates/{rbiPolicyRateId}
+     * @allow (get) Staff viewing current interest rates.
+     * @deny (create) Non-admin adding historical data.
+     * @principle Protects integrity of critical monetary policy data.
      */
-    match /rbi_policy_rates/{policyRateId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /rbiPolicyRates/{rbiPolicyRateId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == rbiPolicyRateId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Official notifications and documents issued by the RBI.
-     * @path /rbi_circulars/{circularId}
+     * @description Official RBI notification documents.
+     * @path /rbiCirculars/{rbiCircularId}
+     * @allow (list) Authenticated users searching for recent circulars.
+     * @deny (delete) Users attempting to remove regulatory history.
+     * @principle Immutable regulatory archive for non-admins.
      */
-    match /rbi_circulars/{circularId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /rbiCirculars/{rbiCircularId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == rbiCircularId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Classification categories for loans (MSME, Agriculture, etc.).
-     * @path /loan_sectors/{loanSectorId}
+     * @description Sector definitions for loans (e.g., Agriculture).
+     * @path /loanCategories/{loanCategoryId}
+     * @allow (get) Viewing loan category definitions.
+     * @deny (update) Modifying Priority Sector designations.
+     * @principle Restricts structural financial definitions to admins.
      */
-    match /loan_sectors/{loanSectorId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /loanCategories/{loanCategoryId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == loanCategoryId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Historical values for banking metrics used in trend analysis.
-     * @path /financial_metric_history/{metricId}
+     * @description Periodic distribution records of loans across categories per bank.
+     * @path /bankLoanDistributions/{bankLoanDistributionId}
+     * @allow (create) System-level admin posting reporting data.
+     * @deny (update) Manual modification of reporting data by unauthorized users.
+     * @principle Safeguards financial reporting accuracy.
      */
-    match /financial_metric_history/{metricId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /bankLoanDistributions/{bankLoanDistributionId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == bankLoanDistributionId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description System-generated critical or warning notifications.
+     * @description Financial health alerts and system notifications.
      * @path /alerts/{alertId}
+     * @allow (update) Admin dismissing or acknowledging an alert.
+     * @deny (create) Client-side injection of fake system alerts.
+     * @principle Ensures system status indicators are trusted and admin-managed.
      */
     match /alerts/{alertId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == alertId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Configurable thresholds for NPA alert triggers.
-     * @path /npa_threshold_settings/{settingId}
+     * @description Historical snapshots of bank metrics.
+     * @path /bankFinancialHistory/{bankFinancialHistoryId}
+     * @allow (list) Generating trend analysis graphs.
+     * @deny (delete) Removing historical financial records.
+     * @principle Preserves historical data integrity for auditing.
      */
-    match /npa_threshold_settings/{settingId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /bankFinancialHistory/{bankFinancialHistoryId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == bankFinancialHistoryId;
       allow update, delete: if isExistingAdmin();
     }
 
     /**
-     * @description Tracking targets vs actuals for priority sector lending.
-     * @path /priority_sector_lending_achievements/{achievementId}
+     * @description Aggregated system-wide financial summaries.
+     * @path /systemFinancialSummaries/{systemFinancialSummaryId}
+     * @allow (get) Displaying the main dashboard overview metrics.
+     * @deny (create) Overwriting system-wide calculated summaries.
+     * @principle Protects the high-level aggregated view of the entire system.
      */
-    match /priority_sector_lending_achievements/{achievementId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
-      allow update, delete: if isExistingAdmin();
-    }
-
-    /**
-     * @description High-level summaries of financial growth and branch expansion.
-     * @path /quarterly_financial_summaries/{summaryId}
-     */
-    match /quarterly_financial_summaries/{summaryId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin();
+    match /systemFinancialSummaries/{systemFinancialSummaryId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == systemFinancialSummaryId;
       allow update, delete: if isExistingAdmin();
     }
   }
