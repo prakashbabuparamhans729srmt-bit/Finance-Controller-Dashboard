@@ -23,12 +23,14 @@ import { AiChatbot } from '@/components/dashboard/ai-chatbot';
 import { BranchPerformance } from '@/components/dashboard/branch-performance';
 import { Loader2, ShieldCheck, Cpu, Zap, Lock, Globe, Terminal } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore } from '@/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 
 export default function Home() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const [bootPhase, setBootPhase] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
   const [isBootStarted, setIsBootStarted] = useState(false);
@@ -77,6 +79,16 @@ export default function Home() {
         });
       }, 3800);
 
+      // Warm up Firestore connection during boot
+      const warmupFirestore = async () => {
+        try {
+          await getDoc(doc(firestore, 'system', 'heartbeat'));
+        } catch (e) {
+          // silent fail
+        }
+      };
+      warmupFirestore();
+
       return () => {
         clearInterval(logInterval);
         clearTimeout(t1);
@@ -85,7 +97,7 @@ export default function Home() {
         clearTimeout(welcomeTimer);
       };
     }
-  }, [user, isUserLoading, isBootStarted, toast]);
+  }, [user, isUserLoading, isBootStarted, toast, firestore]);
 
   // Loading Screen for A to Z Esh Protocol
   if (isUserLoading || (user && bootPhase < 3)) {
