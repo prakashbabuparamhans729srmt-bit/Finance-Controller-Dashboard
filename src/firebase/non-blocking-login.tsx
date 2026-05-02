@@ -1,36 +1,39 @@
 'use client';
 import {
-  Auth, // Import Auth type for type hinting
+  Auth,
   signInAnonymously,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
 
-/** Initiate anonymous sign-in (non-blocking). */
+/** 
+ * अनाम साइन-इन शुरू करें (Initiate anonymous sign-in) 
+ * 'A to Z Esh' प्रोटोकॉल के गेस्ट मोड के लिए।
+ */
 export function initiateAnonymousSignIn(authInstance: Auth): void {
-  // CRITICAL: Call signInAnonymously directly. Do NOT use 'await signInAnonymously(...)'.
   signInAnonymously(authInstance);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
 
-/** Initiate email/password sign-up (non-blocking). */
+/** 
+ * ईमेल/पासवर्ड साइन-अप शुरू करें (Initiate email/password sign-up) 
+ * नए एडमिन अकाउंट के लिए।
+ */
 export function initiateEmailSignUp(authInstance: Auth, email: string, password: string): void {
-  // CRITICAL: Call createUserWithEmailAndPassword directly. Do NOT use 'await createUserWithEmailAndPassword(...)'.
   createUserWithEmailAndPassword(authInstance, email, password);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
 
-/** Initiate email/password sign-in (non-blocking). */
+/** 
+ * ईमेल/पासवर्ड साइन-इन शुरू करें (Initiate email/password sign-in) 
+ */
 export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
-  // CRITICAL: Call signInWithEmailAndPassword directly. Do NOT use 'await signInWithEmailAndPassword(...)'.
   signInWithEmailAndPassword(authInstance, email, password);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
 
-/** Initiate sign-out (non-blocking). */
+/** 
+ * साइन-आउट शुरू करें (Initiate sign-out) 
+ * यह डैशबोर्ड सिडबार द्वारा उपयोग किया जाता है।
+ */
 export function initiateSignOut(authInstance: Auth): void {
-  // CRITICAL: Call signOut directly. Do NOT use 'await signOut(...)'.
   signOut(authInstance);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
