@@ -1,7 +1,6 @@
-
 {
   "name": "वित्त नियंत्रक - A to Z Esh",
-  "short_name": "VittNiyantrak",
+  "short_name": "वित्त नियंत्रक",
   "description": "बैंकिंग एवं वित्तीय संस्थानों के लिए उन्नत निगरानी और एआई विश्लेषण सिस्टम",
   "start_url": "/",
   "display": "standalone",
