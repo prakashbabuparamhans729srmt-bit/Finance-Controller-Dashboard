@@ -72,10 +72,12 @@ export default function Home() {
       const t3 = setTimeout(() => setBootPhase(3), 3500);
       
       const welcomeTimer = setTimeout(() => {
-         toast({
-          title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेश सक्रिय",
-          description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
-        });
+         if (user) {
+           toast({
+            title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेश सक्रिय",
+            description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
+          });
+         }
       }, 3800);
 
       // Warm up Firestore connection during boot

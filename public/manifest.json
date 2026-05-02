@@ -1,7 +1,7 @@
 {
-  "name": "वित्त नियंत्रक - A to Z Esh",
+  "name": "वित्त नियंत्रक - Vitt Niyantrak",
   "short_name": "वित्त नियंत्रक",
-  "description": "बैंकिंग एवं वित्तीय संस्थानों के लिए उन्नत निगरानी और एआई विश्लेषण सिस्टम",
+  "description": "A to Z Esh Advanced Banking Monitoring System",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070707",
