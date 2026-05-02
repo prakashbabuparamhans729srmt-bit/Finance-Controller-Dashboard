@@ -42,6 +42,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#07F1D6" />
+        <link rel="apple-touch-icon" href="https://picsum.photos/seed/vitt-icon-192/192/192" />
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-[#07F1D6]/30">
         <FirebaseClientProvider>
