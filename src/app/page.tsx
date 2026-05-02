@@ -74,7 +74,7 @@ export default function Home() {
       
       const welcomeTimer = setTimeout(() => {
          toast({
-          title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेड ईश सक्रिय",
+          title: user.isAnonymous ? "स्वागत है (Guest Mode)" : "प्रोटोकॉल ए टू जेश सक्रिय",
           description: "उन्नत निगरानी और एआई विश्लेषण सिस्टम अब पूरी तरह चालू है।",
         });
       }, 3800);

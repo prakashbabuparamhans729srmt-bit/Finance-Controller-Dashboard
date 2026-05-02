@@ -41,6 +41,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="theme-color" content="#07F1D6" />
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-[#07F1D6]/30">
         <FirebaseClientProvider>

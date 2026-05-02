@@ -33,7 +33,7 @@ export function initiateEmailSignIn(authInstance: Auth, email: string, password:
 
 /** 
  * साइन-आउट शुरू करें (Initiate sign-out) 
- * यह डैशबोर्ड सिडबार द्वारा उपयोग किया जाता है।
+ * यह डैशबोर्ड साइडबार द्वारा उपयोग किया जाता है।
  */
 export function initiateSignOut(authInstance: Auth): void {
   signOut(authInstance);
