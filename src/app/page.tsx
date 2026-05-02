@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from 'react';
@@ -82,7 +81,9 @@ export default function Home() {
       // Warm up Firestore connection during boot
       const warmupFirestore = async () => {
         try {
-          await getDoc(doc(firestore, 'system', 'heartbeat'));
+          if (firestore) {
+            await getDoc(doc(firestore, 'system', 'heartbeat'));
+          }
         } catch (e) {
           // silent fail
         }
@@ -120,7 +121,7 @@ export default function Home() {
         <div className="text-center space-y-6 animate-in fade-in zoom-in duration-1000 z-10">
           <div className="flex flex-col items-center gap-3">
             <h2 className="text-[#07F1D6] font-black uppercase tracking-[1em] text-lg glow-text">
-              A TO Z ESH PROTOCOL
+              A TO Z E SH PROTOCOL
             </h2>
             <div className="flex items-center gap-3 text-primary/60 text-xs uppercase font-bold tracking-widest px-8 py-3 bg-white/5 rounded-full border border-white/10 min-w-[400px] justify-center backdrop-blur-md">
               <Cpu className="h-4 w-4 animate-pulse" />
@@ -131,7 +132,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-40 overflow-hidden shadow-2xl relative">
+          <div className="w-[450px] bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[10px] text-primary/40 text-left space-y-1 h-40 overflow-hidden shadow-2xl relative mx-auto">
              <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-primary/5 to-transparent opacity-20" />
             {logs.map((log, i) => (
               <div key={i} className="flex gap-2 animate-in slide-in-from-left-2 duration-300">
@@ -141,7 +142,7 @@ export default function Home() {
             ))}
           </div>
           
-          <div className="grid grid-cols-3 gap-8 px-4 opacity-40">
+          <div className="grid grid-cols-3 gap-8 px-4 opacity-40 max-w-md mx-auto">
             <div className="flex flex-col items-center gap-2">
               <Lock className="h-4 w-4 text-primary" />
               <span className="text-[8px] font-black tracking-widest uppercase">Encryption: AES-512</span>
@@ -179,7 +180,7 @@ export default function Home() {
                 <Terminal className="h-6 w-6 text-primary" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-primary">A TO Z ESH ACTIVE</h4>
+                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-primary">A TO Z E SH ACTIVE</h4>
                 <p className="text-[10px] text-muted-foreground font-bold">Secure Monitoring Session: {user.uid.slice(0, 12)}... [STABLE]</p>
               </div>
             </div>
@@ -251,7 +252,7 @@ export default function Home() {
         <footer className="pt-24 pb-12 border-t border-white/5 text-center">
           <div className="inline-block px-10 py-4 bg-white/5 rounded-full border border-white/10 mb-8 group hover:border-[#07F1D6]/30 transition-all cursor-default">
             <p className="text-muted-foreground text-[12px] font-black tracking-[0.5em] uppercase opacity-70 group-hover:text-[#07F1D6] transition-colors">
-              © 2026 वित्त नियंत्रक - A TO Z ESH ADVANCED MONITORING
+              © 2026 वित्त नियंत्रक - A TO Z E SH ADVANCED MONITORING
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-10 text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">

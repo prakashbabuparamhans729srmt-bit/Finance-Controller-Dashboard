@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Auth,
@@ -36,5 +35,7 @@ export function initiateEmailSignIn(authInstance: Auth, email: string, password:
  * यह डैशबोर्ड साइडबार द्वारा उपयोग किया जाता है।
  */
 export function initiateSignOut(authInstance: Auth): void {
-  signOut(authInstance);
+  signOut(authInstance).catch((err) => {
+    console.error("Logout error", err);
+  });
 }
