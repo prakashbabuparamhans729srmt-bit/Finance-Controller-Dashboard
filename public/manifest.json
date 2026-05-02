@@ -1,3 +1,4 @@
+
 {
   "name": "वित्त नियंत्रक - A to Z Esh",
   "short_name": "वित्त नियंत्रक",
@@ -10,7 +11,8 @@
     {
       "src": "https://picsum.photos/seed/vitt-icon-192/192/192",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "https://picsum.photos/seed/vitt-icon-512/512/512",
